@@ -1,0 +1,215 @@
+[
+  {
+    "updatedAt": "2026-12-12T14:46:00.896Z",
+    "createdAt": "2026-12-12T13:53:06.204Z",
+    "id": "yaaEsYSa5UM6y8Ia",
+    "name": "Publication des briefs dans Notion",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "triggerOn": "folder",
+          "path": "/home/node/veille/valides",
+          "events": [
+            "add"
+          ],
+          "options": {
+            "usePolling": true
+          }
+        },
+        "type": "n8n-nodes-base.localFileTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "4dc0b57d-bac5-49a3-8f6c-0f26747222d1",
+        "name": "Nouveau brief dans valides"
+      },
+      {
+        "parameters": {
+          "fileSelector": "={{ $json.path }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.readWriteFile",
+        "typeVersion": 1.1,
+        "position": [
+          224,
+          0
+        ],
+        "id": "4463460e-08e2-488f-bf95-25bf1ef560a3",
+        "name": "Lire le brief"
+      },
+      {
+        "parameters": {
+          "operation": "text",
+          "destinationKey": "texte",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.extractFromFile",
+        "typeVersion": 1.2,
+        "position": [
+          448,
+          0
+        ],
+        "id": "603fd39b-6b98-458f-8720-d03fe2c46777",
+        "name": "Extraire le texte"
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "const texte = $json.texte || '';\nconst chemin = $('Nouveau brief dans valides').item.json.path;\nconst fichier = chemin.split('/').pop();\nconst titre = (texte.match(/^#\\s+(.+)$/m) || [null, fichier])[1].trim();\nconst semaine = (fichier.match(/(\\d{4}-\\d{2}-\\d{2})/) || [null, ''])[1];\nconst blocUrgent = texte.split(/^## /m).find(b => b.startsWith('Urgent')) || '';\nconst nbUrgents = (blocUrgent.match(/^- /gm) || []).length;\nconst corps = texte.replace(/^#\\s+.+\\n+/, '').replace(/^## (.+)$/gm, '▶ $1');\nreturn { json: { titre, semaine, nbUrgents, lienGithub: `https://github.com/helena14-K/Veille-IA-frugale/blob/main/valides/${fichier}`, contenu: corps.slice(0, 1900) } };"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          672,
+          0
+        ],
+        "id": "2145d1a8-1c89-4f83-8a6c-404775230eec",
+        "name": "Préparer la page Notion"
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "dataSourceId": {
+            "__rl": true,
+            "value": "43400e64-77fc-804b-a072-000b659b7078",
+            "mode": "list",
+            "cachedResultName": "Briefs",
+            "cachedResultUrl": "https://app.notion.com/p/43400e6477fc8008b4ecf1cbe05f565b"
+          },
+          "title": "={{ $json.titre }}",
+          "propertiesUi": {
+            "propertyValues": [
+              {
+                "key": "Semaine|date",
+                "includeTime": false,
+                "date": "={{ $json.semaine }}"
+              },
+              {
+                "key": "Nombre d'urgents|number",
+                "numberValue": "={{ $json.nbUrgents }}"
+              },
+              {
+                "key": "Lien GitHub|url",
+                "urlValue": "={{ $json.lienGithub }}",
+                "ignoreIfEmpty": "="
+              }
+            ]
+          },
+          "blockUi": {
+            "blockValues": [
+              {
+                "textContent": "={{ $json.contenu }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          896,
+          0
+        ],
+        "id": "6014b3cd-9c42-4437-89fe-9d201432c0e7",
+        "name": "Créer la page dans Briefs",
+        "credentials": {
+          "notionApi": {
+            "id": "PC84Vneujg4Uh6Ip",
+            "name": "Notion Veille IA frugale"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Nouveau brief dans valides": {
+        "main": [
+          [
+            {
+              "node": "Lire le brief",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lire le brief": {
+        "main": [
+          [
+            {
+              "node": "Extraire le texte",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Extraire le texte": {
+        "main": [
+          [
+            {
+              "node": "Préparer la page Notion",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Préparer la page Notion": {
+        "main": [
+          [
+            {
+              "node": "Créer la page dans Briefs",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "37443729-5c09-4e06-b72f-971096ddd76b",
+    "activeVersionId": null,
+    "versionCounter": 36,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-12T13:53:06.211Z",
+        "createdAt": "2026-12-12T13:53:06.211Z",
+        "role": "workflow:owner",
+        "workflowId": "yaaEsYSa5UM6y8Ia",
+        "projectId": "OHwbWMgcELKsslUA",
+        "project": {
+          "updatedAt": "2026-12-06T13:23:19.026Z",
+          "createdAt": "2026-12-06T07:01:33.177Z",
+          "id": "OHwbWMgcELKsslUA",
+          "name": "BAYIHA GWETH Alyzée Aurore <bayihagwethalyzeeaurore@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "1af94723-a627-49aa-ace2-a1dc1f453ada"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
