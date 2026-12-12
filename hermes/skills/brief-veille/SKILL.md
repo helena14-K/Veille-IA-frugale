@@ -37,6 +37,7 @@ Cette compétence a deux tâches. La tâche planifiée précise laquelle exécut
    dans `coffre/` :
    - nom du fichier : le nom de l'outil ou du modèle, par exemple `coffre/Ollama.md` ;
    - suis **exactement** le modèle `coffre/_modeles/fiche-modele.md` (même en-tête de propriétés) ;
+   - dans l'en-tête, laisse `radar` vide si aucun commentaire ne propose d'anneau, et écris « à vérifier » pour tout champ que les données ne donnent pas ;
    - si la fiche existe, ajoute seulement une ligne datée dans « Historique », avec le lien, et mets à jour
      `maj` ; ne touche jamais à la section « Notes personnelles » ;
    - ajoute le lien de la nouvelle fiche dans `coffre/Accueil.md`, dans la bonne rubrique.
