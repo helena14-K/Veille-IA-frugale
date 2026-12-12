@@ -1,0 +1,258 @@
+[
+  {
+    "updatedAt": "2026-12-12T13:24:47.182Z",
+    "createdAt": "2026-12-12T12:31:59.171Z",
+    "id": "BJNJN5mZJ0Y1UXeA",
+    "name": "Collecte veille IA frugale.",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          -208,
+          -144
+        ],
+        "id": "331211a0-8a8f-40a1-b4e3-a2f25a89786e",
+        "name": "Chaque jour à 8 h"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -448,
+          544
+        ],
+        "id": "c773f014-b809-4e28-bae5-0ed30e07b6af",
+        "name": "Tester à la main"
+      },
+      {
+        "parameters": {
+          "url": "={{ $json.url }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.rssFeedRead",
+        "typeVersion": 1.2,
+        "position": [
+          240,
+          -144
+        ],
+        "id": "0046dea9-b6a5-41fd-9c27-b82bbd1f9561",
+        "name": "Lire les flux RSS",
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "return [\n  { json: { source: 'GitHub Releases llama.cpp', type: 'release', url: 'https://github.com/ggml-org/llama.cpp/releases.atom' } },\n  { json: { source: 'GitHub Releases Ollama', type: 'release', url: 'https://github.com/ollama/ollama/releases.atom' } },\n  { json: { source: 'GitHub Releases ONNX Runtime', type: 'release', url: 'https://github.com/microsoft/onnxruntime/releases.atom' } },\n  { json: { source: 'PyPI onnxruntime', type: 'release', url: 'https://pypi.org/rss/project/onnxruntime/releases.xml' } },\n  { json: { source: 'PyPI llama-cpp-python', type: 'release', url: 'https://pypi.org/rss/project/llama-cpp-python/releases.xml' } },\n  { json: { source: 'arXiv cs.LG', type: 'article', url: 'https://rss.arxiv.org/rss/cs.LG' } },\n  { json: { source: 'arXiv cs.CL', type: 'article', url: 'https://rss.arxiv.org/rss/cs.CL' } },\n  { json: { source: 'Blog Hugging Face', type: 'article', url: 'https://huggingface.co/blog/feed.xml' } },\n  { json: { source: 'Reddit r/LocalLLaMA', type: 'signal', url: 'https://www.reddit.com/r/LocalLLaMA/.rss' } }\n];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          16,
+          -144
+        ],
+        "id": "19f19424-00ca-466d-8820-6cad1b50312d",
+        "name": "Liste des flux RSS"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "7f89abbe-2242-4e48-ac94-96647c18fade",
+                "name": "source",
+                "value": "={{ $('Liste des flux RSS').item.json.source }}",
+                "type": "string"
+              },
+              {
+                "id": "69426e1b-88e6-4081-8277-99a00966e064",
+                "name": "type",
+                "value": "={{ $('Liste des flux RSS').item.json.type }}",
+                "type": "string"
+              },
+              {
+                "id": "5a60d026-84c1-4415-b3be-4022b628c874",
+                "name": "titre",
+                "value": "={{ $('Liste des flux RSS').item.json.source.startsWith('PyPI') ? $('Liste des flux RSS').item.json.source.replace('PyPI ', '') + ' ' + $json.title : $json.title }}",
+                "type": "string"
+              },
+              {
+                "id": "cbb062ac-db83-4f58-b0db-9324c42ac343",
+                "name": "lien",
+                "value": "={{ $json.link }}",
+                "type": "string"
+              },
+              {
+                "id": "ef3bf67c-66c7-4721-af35-4623b063d734",
+                "name": "date",
+                "value": "={{ $json.isoDate ? $json.isoDate.slice(0, 10) : '' }}",
+                "type": "string"
+              },
+              {
+                "id": "633fdbbb-1046-4902-a016-8584cb1c7c46",
+                "name": "resume",
+                "value": "={{ ($json.contentSnippet || $json.content || '').slice(0, 500) }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          448,
+          -144
+        ],
+        "id": "889cbc6c-6ddc-404b-85b2-ad1c7df3df23",
+        "name": "Normaliser au format commun"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Garde les éléments des 7 derniers jours qui concernent l'IA frugale\nconst limite = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);\n\n// Mots-clés de la fiche besoin\nconst motsCles = /\\b(cpu|quantiz\\w*|quantis\\w*|gguf|q4\\w*|q8\\w*|small language models?|slm|on-device|offline|edge|low[- ]memory|ram|distill\\w*|breaking|deprecat\\w*|security|cve-\\d+)\\b/i;\n\n// Sources très bavardes : on n'y garde que ce qui contient un mot-clé\nconst sourcesFiltrees = ['GitHub Releases llama.cpp', 'arXiv cs.LG', 'arXiv cs.CL', 'Blog Hugging Face', 'Reddit r/LocalLLaMA'];\n\nreturn $input.all().filter(item => {\n  const e = item.json;\n  if (!e.lien || !e.titre) return false;       // éléments en erreur ou vides\n  if (!e.date || e.date < limite) return false; // plus vieux que 7 jours\n  if (!sourcesFiltrees.includes(e.source)) return true; // Ollama, ONNX, PyPI : on garde tout\n  const texte = `${e.titre} ${e.resume}`;\n  // llama.cpp : on garde aussi l'ajout de nouveaux modèles (« model: add ... »)\n    if (e.source === 'GitHub Releases llama.cpp' && /\\b(macos|windows|ci|workflow|job|build|tests?)\\b/i.test(e.titre)) return false;\n  if (e.source === 'GitHub Releases llama.cpp' && /\\bmodel\\s*:/i.test(texte)) return true;\n  return motsCles.test(texte);\n});"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          656,
+          -144
+        ],
+        "id": "e50f7a9d-2510-4df1-a3f8-47a4fdab337b",
+        "name": "Filtrer par date et mots-clés"
+      },
+      {
+        "parameters": {
+          "operation": "removeItemsSeenInPreviousExecutions",
+          "dedupeValue": "={{ $json.lien }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.removeDuplicates",
+        "typeVersion": 2,
+        "position": [
+          880,
+          -144
+        ],
+        "id": "6e9afa03-c110-4936-8a2a-2d036408973c",
+        "name": "Remove Duplicates"
+      }
+    ],
+    "connections": {
+      "Chaque jour à 8 h": {
+        "main": [
+          [
+            {
+              "node": "Liste des flux RSS",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Tester à la main": {
+        "main": [
+          [
+            {
+              "node": "Liste des flux RSS",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lire les flux RSS": {
+        "main": [
+          [
+            {
+              "node": "Normaliser au format commun",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Liste des flux RSS": {
+        "main": [
+          [
+            {
+              "node": "Lire les flux RSS",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Normaliser au format commun": {
+        "main": [
+          [
+            {
+              "node": "Filtrer par date et mots-clés",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Filtrer par date et mots-clés": {
+        "main": [
+          [
+            {
+              "node": "Remove Duplicates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "941a2558-2c96-462f-b5cf-4ed9a8704984",
+    "activeVersionId": null,
+    "versionCounter": 52,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-12T12:31:59.177Z",
+        "createdAt": "2026-12-12T12:31:59.177Z",
+        "role": "workflow:owner",
+        "workflowId": "BJNJN5mZJ0Y1UXeA",
+        "projectId": "f7tQLh7rxdHDJelB",
+        "project": {
+          "updatedAt": "2026-12-08T08:29:20.435Z",
+          "createdAt": "2026-12-08T08:22:28.840Z",
+          "id": "f7tQLh7rxdHDJelB",
+          "name": "Bertrand Houtoumtai Boukar <hbdev40@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "35c181b9-f51d-4642-8aa2-baffa6ec703d"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
