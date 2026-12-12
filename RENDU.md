@@ -2,7 +2,7 @@
 
 Responsable : Chloé (P6). À cocher au fur et à mesure.
 
-- [ ] Lien du dépôt GitHub privé, enseignant invité comme collaborateur
+- [ ] Lien du dépôt GitHub (l'enseignant a demandé à ne pas être invité comme collaborateur ; accès à confirmer avec lui)
 - [ ] Lien de lecture de l'espace Notion (Briefs, Radar, Modèles suivis, À propos)
 - [ ] Capture de l'historique des exécutions n8n couvrant toute la durée du projet
 - [ ] Copie du registre Google Sheets (export .xlsx ou lien en lecture)
