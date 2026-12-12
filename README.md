@@ -125,12 +125,18 @@ docker volume create n8n_data
 docker run -it --rm --name n8n -p 5678:5678 \
   -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala \
   -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille \
+  -e 'NODES_EXCLUDE=["n8n-nodes-base.executeCommand"]' \
   -v n8n_data:/home/node/.n8n \
   -v ./veille-ia-frugale:/home/node/veille \
   docker.n8n.io/n8nio/n8n:stable
 ```
 
 Puis ouvrir http://localhost:5678 et importer les workflows du dossier `n8n/` (menu ⋯ → Import from File).
+
+L'option `NODES_EXCLUDE` réactive le nœud **Local File Trigger** (désactivé par défaut depuis n8n 2),
+nécessaire au workflow de publication, tout en laissant **Execute Command** désactivé : n8n ne peut pas
+lancer de commandes sur la machine hôte. Sur Windows, le chemin du dépôt contenant des espaces, lancer la
+commande depuis le dossier parent et utiliser `-v "$(pwd)/Veille-IA-frugale:/home/node/veille"`.
 
 ### Le cycle de chaque semaine
 
