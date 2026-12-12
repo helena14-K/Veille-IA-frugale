@@ -135,8 +135,20 @@ Puis ouvrir http://localhost:5678 et importer les workflows du dossier `n8n/` (m
 
 L'option `NODES_EXCLUDE` réactive le nœud **Local File Trigger** (désactivé par défaut depuis n8n 2),
 nécessaire au workflow de publication, tout en laissant **Execute Command** désactivé : n8n ne peut pas
-lancer de commandes sur la machine hôte. Sur Windows, le chemin du dépôt contenant des espaces, lancer la
-commande depuis le dossier parent et utiliser `-v "$(pwd)/Veille-IA-frugale:/home/node/veille"`.
+lancer de commandes sur la machine hôte. **Sous Windows avec Git Bash ou MSYS2 (machine hôte d'Alysée)** : Git Bash transforme les chemins qui
+commencent par `/` (par exemple `/home/node/veille` devient `C:/Program Files/Git/home/node/veille`), ce qui
+casse le montage du dépôt. Il faut désactiver cette conversion et donner à Docker le chemin au format Windows :
+
+```bash
+cd "/d/ANNEE 3 KEYCE/SEMESTRE 1/Veille Technologie/FINAL"
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille -e 'NODES_EXCLUDE=["n8n-nodes-base.executeCommand"]' -v n8n_data:/home/node/.n8n -v "$(pwd -W)/Veille-IA-frugale:/home/node/veille" docker.n8n.io/n8nio/n8n:stable
+```
+
+Vérification du montage :
+
+```bash
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker exec n8n ls -la /home/node/veille
+```
 
 ### Le cycle de chaque semaine
 
