@@ -5,17 +5,19 @@ Date de rendu et de soutenance : **à confirmer avec l'enseignant**.
 
 ## 1. Les grandes étapes
 
+Légende : ✅ fait · 🟡 en cours · ⬜ à faire
+
 | Période | Objectif | Responsables | Fait |
 |---------|----------|--------------|------|
-| Sam. 12 déc. | Nouveau dépôt privé `veille-ia-frugale`, `.gitignore`, `.env.example`, dossiers | Chloé | ⬜ |
+| Sam. 12 déc. | Nouveau dépôt privé `Veille-IA-frugale`, `.gitignore`, `.env.example`, dossiers, contrôle des secrets | Chloé | ✅ |
 | Sam. 12 déc. | Fiche besoin validée par l'enseignant, 12 sources, carte, test Inoreader, README | Luc | ✅ |
-| 12 au 14 déc. | Docker installé sur le PC d'Alyzée, dépôt cloné | Alyzée | ⬜ |
-| 12 au 14 déc. | Compte de service Google et registre Google Sheets (8 colonnes + taille) | Calixta | ⬜ |
-| 12 au 14 déc. | Clé du modèle ; vérifier que Hermes peut être appelé en HTTP et envoyer sur WhatsApp | Cédric | ⬜ |
-| 14 au 16 déc. | n8n sur le PC d'Alyzée ; workflow de collecte avec classement par Hermes | Bertrand, Cédric | ⬜ |
+| 12 au 14 déc. | Docker installé sur le PC d'Alyzée, dépôt cloné, n8n lancé avec le dépôt monté | Alyzée | ✅ |
+| 12 au 14 déc. | Compte de service Google et registre Google Sheets (8 colonnes + taille), onglet indicateurs | Calixta | ✅ |
+| 12 au 14 déc. | Clé du modèle ; vérifier que Hermes peut être appelé en HTTP et envoyer sur WhatsApp | Luc (remplace Cédric), Alyzée | 🟡 |
+| 14 au 16 déc. | n8n sur le PC d'Alyzée ; workflow de collecte avec classement par Hermes | Bertrand, Luc | 🟡 |
 | **Mer. 16 déc.** | **La collecte tourne chaque jour à 8 h** et remplit le registre | Bertrand | ⬜ |
 | 16 au 20 déc. | Début des gardes du registre | Tous | ⬜ |
-| 16 au 20 déc. | Export du lundi (Calixta) ; SKILL.md, fiches Obsidian et crons (Cédric) ; Notion multi-pages et publication (Alyzée) | Calixta, Cédric, Alyzée | ⬜ |
+| 16 au 20 déc. | Export du lundi (Calixta) ; SKILL.md, fiches Obsidian et crons (Luc, à la place de Cédric) ; Notion multi-pages et publication (Alyzée) | Calixta, Luc, Alyzée | 🟡 |
 | **Lun. 21 déc.** | **Premier brief** : brouillon Hermes, relecture, publication Notion, envoi sur 3 canaux | Binôme Luc + Cédric | ⬜ |
 | À partir du 28 déc. | Un brief par semaine ; améliorations (filtres, catégories, SKILL.md) ; Radar à jour | Tous | ⬜ |
 | Avant le rendu | Bilan, livrables rassemblés, support de soutenance, répétition | Luc, Calixta, Chloé, tous | ⬜ |
@@ -61,7 +63,7 @@ automatique sur les 3 canaux à 18 h.
 
 | Semaine | Collecte quotidienne OK ? | Registre à jour ? | Brief publié ? | Commits de chacun ? | Blocages et décisions |
 |---------|---------------------------|-------------------|----------------|---------------------|-----------------------|
-| 7-13 déc. | non démarrée | non créé | – | Luc | Sujet IA frugale choisi et validé le 12 déc. (après deux sujets abandonnés) ; nouveau dépôt ; Hermes au centre de la chaîne |
+| 7-13 déc. | workflow prêt sur le Mac de Bertrand (filtre et dédoublonnage testés), pas encore planifié | créé, contrôles et indicateurs ; écriture depuis n8n testée | – (publication Notion testée) | Luc, Chloé, Bertrand, Calixta, Alyzée ; Cédric absent | Sujet IA frugale validé le 12 déc. ; nouveau dépôt. Reddit retiré de n8n (404) ; modèles GGUF normalisés ; filtre des articles plus strict ; skills Hermes alignés sur le registre et Notion. Luc reprend la partie de Cédric. Reste : Hermes, export du lundi, collecte sur le PC d'Alyzée |
 | 14-20 déc. | | | – | | |
 | 21-27 déc. | | | | | |
 | 28 déc.-3 janv. | | | | | |
