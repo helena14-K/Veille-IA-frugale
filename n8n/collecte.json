@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-12T14:49:34.342Z",
+    "updatedAt": "2026-12-12T20:51:50.625Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -225,6 +225,54 @@
         ],
         "id": "d07669c9-4776-43a6-b7dc-cc4461b81de9",
         "name": "Lire les Daily Papers"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8642/v1/chat/completions",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ model: 'hermes-agent', messages: [ { role: 'system', content: \"Réponds uniquement par l'objet JSON demandé par le skill classement, sur une seule ligne, sans aucun texte avant ni après.\" }, { role: 'user', content: 'Utilise le skill classement pour classer cet élément : ' + JSON.stringify($json) } ] }) }}",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 1
+              }
+            },
+            "timeout": 120000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1152,
+          -144
+        ],
+        "id": "d4c95fdb-7d40-4071-90d5-60b52e8430ff",
+        "name": "Classer avec Hermes",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "ruFwmGElZFBMBfUd",
+            "name": "Hermes API locale"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "// Récupère la réponse de Hermes et garde seulement le JSON de classement\nconst texte = $json.choices?.[0]?.message?.content || '';\nconst trouve = texte.match(/\\{[^{}]*\"categorie\"[^{}]*\\}/);\nlet resultat = { categorie: 'à vérifier', raison: 'réponse de Hermes illisible ou absente' };\ntry {\n  if (trouve) resultat = JSON.parse(trouve[0]);\n} catch (e) {}\nconst categories = ['urgent', 'à lire', 'hors sujet'];\nif (!categories.includes(resultat.categorie)) resultat.categorie = 'à vérifier';\n\n// On reprend l'élément d'origine et on ajoute la catégorie\nconst element = $('Garder seulement les nouveaux').item.json;\nreturn { json: { ...element, categorie_ia: resultat.categorie, raison_ia: resultat.raison || '' } };"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1376,
+          -144
+        ],
+        "id": "d6738618-0a5f-45ed-af3b-9a257b461409",
+        "name": "Lire la catégorie"
       }
     ],
     "connections": {
@@ -368,6 +416,28 @@
             }
           ]
         ]
+      },
+      "Garder seulement les nouveaux": {
+        "main": [
+          [
+            {
+              "node": "Classer avec Hermes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Classer avec Hermes": {
+        "main": [
+          [
+            {
+              "node": "Lire la catégorie",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "settings": {
@@ -378,29 +448,29 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "e64f82f6-736e-454c-aff0-0ef2e098ab78",
+    "versionId": "430e5770-3187-4685-a7a5-1358f762c4b5",
     "activeVersionId": null,
-    "versionCounter": 125,
+    "versionCounter": 149,
     "triggerCount": 0,
     "sourceWorkflowId": null,
     "tags": [],
     "shared": [
       {
-        "updatedAt": "2026-12-12T12:31:59.177Z",
-        "createdAt": "2026-12-12T12:31:59.177Z",
+        "updatedAt": "2026-12-12T19:56:37.529Z",
+        "createdAt": "2026-12-12T19:56:37.529Z",
         "role": "workflow:owner",
         "workflowId": "BJNJN5mZJ0Y1UXeA",
-        "projectId": "f7tQLh7rxdHDJelB",
+        "projectId": "OHwbWMgcELKsslUA",
         "project": {
-          "updatedAt": "2026-12-08T08:29:20.435Z",
-          "createdAt": "2026-12-08T08:22:28.840Z",
-          "id": "f7tQLh7rxdHDJelB",
-          "name": "Bertrand Houtoumtai Boukar <hbdev40@gmail.com>",
+          "updatedAt": "2026-12-06T13:23:19.026Z",
+          "createdAt": "2026-12-06T07:01:33.177Z",
+          "id": "OHwbWMgcELKsslUA",
+          "name": "BAYIHA GWETH Alyzée Aurore <bayihagwethalyzeeaurore@gmail.com>",
           "type": "personal",
           "icon": null,
           "description": null,
           "customTelemetryTags": [],
-          "creatorId": "35c181b9-f51d-4642-8aa2-baffa6ec703d"
+          "creatorId": "1af94723-a627-49aa-ace2-a1dc1f453ada"
         }
       }
     ],
