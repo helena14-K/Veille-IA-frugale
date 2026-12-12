@@ -1,0 +1,63 @@
+# fiche-besoin.yaml : veille IA frugale, pour les connexions et le matériel limités
+# Projet final Veille technologique B3 (Keyce) · version 1.1 du 2026-12-12
+# v1.0 validée par l'enseignant le 2026-12-12 ; v1.1 : livrables sur 3 canaux, Notion sur plusieurs pages, rôle de Hermes
+# Équipe : Luc (P1), Bertrand (P2), Calixta (P3), Cédric (P4), Alysée (P5), Chloé (P6)
+
+# ---------------------------------------------------------------
+# Étape 1 du cycle : le besoin
+# ---------------------------------------------------------------
+destinataire: étudiants et PME qui n'ont ni carte graphique ni bonne bande passante
+question: quel modèle ou outil léger peut tourner sur un PC modeste, avec peu de connexion ?
+decision:
+  - choisir quel petit modèle ou outil essayer sur un PC sans carte graphique (classement du Radar)
+  - savoir combien de Mo il faut télécharger et combien de mémoire il faut avant de se lancer
+  - décider quand mettre à jour un outil déjà installé (Ollama, llama.cpp, ONNX Runtime)
+
+perimetre:
+  axes:
+    - moteurs d'exécution légers sur processeur (CPU)
+    - quantification des modèles (format GGUF)
+    - petits modèles ouverts (moins de 8 milliards de paramètres)
+    - exécution hors ligne et avec peu de connexion
+  produits_suivis: [llama.cpp, Ollama, GGUF, petits modèles ouverts, ONNX Runtime]
+  mots_cles: [CPU, quantization, GGUF, Q4, small language model, on-device, offline, edge, low memory, RAM, distillation, breaking change, deprecated]
+  criteres_utiles:
+    - fonctionne sans carte graphique, sur un PC de 8 Go de mémoire
+    - taille à télécharger connue (en Mo ou Go)
+    - utilisable hors ligne une fois téléchargé
+    - poids publiés et licence connue
+  exclusions:
+    - modèles qui exigent une carte graphique puissante ou un serveur
+    - services d'IA uniquement en ligne, sans modèle téléchargeable
+    - annonces sans poids publiés ni code
+    - actualité financière des entreprises d'IA (levées de fonds, rachats)
+
+# ---------------------------------------------------------------
+# Étape 2 du cycle : le sourcing (liste complète : sources.md)
+# ---------------------------------------------------------------
+sources_principales:
+  - GitHub Releases de llama.cpp et d'Ollama (flux Atom)
+  - PyPI onnxruntime et llama-cpp-python (flux RSS des versions)
+  - Hugging Face Hub, modèles GGUF récents (API JSON)
+  - arXiv cs.LG (flux RSS, filtré par mots-clés)
+
+# ---------------------------------------------------------------
+# Étapes 3 à 6 du cycle : collecte, analyse, diffusion, retour
+# ---------------------------------------------------------------
+frequence:
+  collecte: quotidienne, 8 h (heure de Douala), par n8n ; classement rapide par Hermes (requête HTTP)
+  analyse: qualification quotidienne dans le registre (score sur 10, décision, taille), puis rédaction par Hermes le lundi
+  brief: hebdomadaire, le lundi, après relecture humaine (binôme de la semaine)
+  alerte: immédiate si changement cassant ou faille de sécurité dans un outil suivi
+
+livrables:
+  alerte: message court sur Telegram, Discord et WhatsApp (titre, lien, raison)
+  brief: message rédigé par Hermes, envoyé sur Telegram, Discord et WhatsApp, seulement après relecture ;
+         pour chaque modèle, sa taille et la mémoire demandée
+  notion: espace Notion sur plusieurs pages (Briefs, Radar, Modèles suivis, À propos), publié par n8n
+  radar: page Notion « Radar » des outils et modèles légers (adopter, essayer, évaluer, attendre)
+  carnet: fiches Obsidian créées par Hermes (une par outil ou modèle suivi), versionnées dans le dépôt
+
+retour:
+  - point d'équipe chaque dimanche : sources inutiles retirées, mots-clés ajustés
+  - revue de cette fiche tous les trois mois avec un enseignant
