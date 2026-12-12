@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Veille IA frugale</title></head>
+  <body>
+    <outline text="Outils légers" title="Outils légers">
+      <outline text="GitHub Releases llama.cpp" type="rss" xmlUrl="https://github.com/ggml-org/llama.cpp/releases.atom" htmlUrl="https://github.com/ggml-org/llama.cpp/releases"/>
+      <outline text="GitHub Releases Ollama" type="rss" xmlUrl="https://github.com/ollama/ollama/releases.atom" htmlUrl="https://github.com/ollama/ollama/releases"/>
+      <outline text="GitHub Releases ONNX Runtime" type="rss" xmlUrl="https://github.com/microsoft/onnxruntime/releases.atom" htmlUrl="https://github.com/microsoft/onnxruntime/releases"/>
+    </outline>
+    <outline text="Versions Python" title="Versions Python">
+      <outline text="PyPI onnxruntime" type="rss" xmlUrl="https://pypi.org/rss/project/onnxruntime/releases.xml" htmlUrl="https://pypi.org/project/onnxruntime/"/>
+      <outline text="PyPI llama-cpp-python" type="rss" xmlUrl="https://pypi.org/rss/project/llama-cpp-python/releases.xml" htmlUrl="https://pypi.org/project/llama-cpp-python/"/>
+    </outline>
+    <outline text="Recherche" title="Recherche">
+      <outline text="arXiv cs.LG" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.LG" htmlUrl="https://arxiv.org/list/cs.LG/new"/>
+      <outline text="arXiv cs.CL" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.CL" htmlUrl="https://arxiv.org/list/cs.CL/new"/>
+    </outline>
+    <outline text="Analyses et signaux" title="Analyses et signaux">
+      <outline text="Blog Hugging Face" type="rss" xmlUrl="https://huggingface.co/blog/feed.xml" htmlUrl="https://huggingface.co/blog"/>
+      <outline text="Reddit r/LocalLLaMA" type="rss" xmlUrl="https://www.reddit.com/r/LocalLLaMA/.rss" htmlUrl="https://www.reddit.com/r/LocalLLaMA/"/>
+    </outline>
+  </body>
+</opml>
