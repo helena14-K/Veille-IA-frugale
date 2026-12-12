@@ -112,5 +112,5 @@ destinataire.*
 | Bertrand | P2 · n8n collecte, classement via Hermes, alertes | | |
 | Calixta | P3 · Registre et export | | |
 | Cédric | P4 · Hermes : classement, rédaction, fiches Obsidian, 3 canaux | | |
-| Alysée | P5 · Coffre Obsidian, Notion multi-pages, publication | | |
+| Alyzée | P5 · Coffre Obsidian, Notion multi-pages, publication | | |
 | Chloé | P6 · GitHub, sécurité, soutenance | | |

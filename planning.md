@@ -9,13 +9,13 @@ Date de rendu et de soutenance : **à confirmer avec l'enseignant**.
 |---------|----------|--------------|------|
 | Sam. 12 déc. | Nouveau dépôt privé `veille-ia-frugale`, `.gitignore`, `.env.example`, dossiers | Chloé | ⬜ |
 | Sam. 12 déc. | Fiche besoin validée par l'enseignant, 12 sources, carte, test Inoreader, README | Luc | ✅ |
-| 12 au 14 déc. | Docker installé sur le PC d'Alysée, dépôt cloné | Alysée | ⬜ |
+| 12 au 14 déc. | Docker installé sur le PC d'Alyzée, dépôt cloné | Alyzée | ⬜ |
 | 12 au 14 déc. | Compte de service Google et registre Google Sheets (8 colonnes + taille) | Calixta | ⬜ |
 | 12 au 14 déc. | Clé du modèle ; vérifier que Hermes peut être appelé en HTTP et envoyer sur WhatsApp | Cédric | ⬜ |
-| 14 au 16 déc. | n8n sur le PC d'Alysée ; workflow de collecte avec classement par Hermes | Bertrand, Cédric | ⬜ |
+| 14 au 16 déc. | n8n sur le PC d'Alyzée ; workflow de collecte avec classement par Hermes | Bertrand, Cédric | ⬜ |
 | **Mer. 16 déc.** | **La collecte tourne chaque jour à 8 h** et remplit le registre | Bertrand | ⬜ |
 | 16 au 20 déc. | Début des gardes du registre | Tous | ⬜ |
-| 16 au 20 déc. | Export du lundi (Calixta) ; SKILL.md, fiches Obsidian et crons (Cédric) ; Notion multi-pages et publication (Alysée) | Calixta, Cédric, Alysée | ⬜ |
+| 16 au 20 déc. | Export du lundi (Calixta) ; SKILL.md, fiches Obsidian et crons (Cédric) ; Notion multi-pages et publication (Alyzée) | Calixta, Cédric, Alyzée | ⬜ |
 | **Lun. 21 déc.** | **Premier brief** : brouillon Hermes, relecture, publication Notion, envoi sur 3 canaux | Binôme Luc + Cédric | ⬜ |
 | À partir du 28 déc. | Un brief par semaine ; améliorations (filtres, catégories, SKILL.md) ; Radar à jour | Tous | ⬜ |
 | Avant le rendu | Bilan, livrables rassemblés, support de soutenance, répétition | Luc, Calixta, Chloé, tous | ⬜ |
@@ -23,7 +23,7 @@ Date de rendu et de soutenance : **à confirmer avec l'enseignant**.
 > **Priorité absolue : la collecte quotidienne doit démarrer le mercredi 16 décembre au plus tard.**
 > La régularité est notée : l'historique n8n et les commits doivent couvrir toute la durée du projet.
 
-> **Fêtes de fin d'année** : la chaîne continue de tourner pendant les vacances (PC d'Alysée allumé).
+> **Fêtes de fin d'année** : la chaîne continue de tourner pendant les vacances (PC d'Alyzée allumé).
 > Chacun prévient le groupe à l'avance s'il est absent et échange sa garde ou sa relecture.
 
 ## 2. Garde du registre (à partir du mercredi 16 décembre)
@@ -34,7 +34,7 @@ Les éléments du dimanche sont traités le lundi avant l'export de 8 h.
 
 | Lundi | Mardi | Mercredi | Jeudi | Vendredi | Samedi |
 |-------|-------|----------|-------|----------|--------|
-| Luc | Bertrand | Calixta | Cédric | Alysée | Chloé |
+| Luc | Bertrand | Calixta | Cédric | Alyzée | Chloé |
 
 ## 3. Relecture du brief (à partir du lundi 21 décembre)
 
@@ -45,10 +45,10 @@ automatique sur les 3 canaux à 18 h.
 | Semaine du | Binôme |
 |------------|--------|
 | 21 déc. | Luc + Cédric |
-| 28 déc. | Bertrand + Alysée |
+| 28 déc. | Bertrand + Alyzée |
 | 4 janv. | Calixta + Chloé |
 | 11 janv. | Luc + Cédric |
-| 18 janv. | Bertrand + Alysée |
+| 18 janv. | Bertrand + Alyzée |
 | 25 janv. | Calixta + Chloé |
 
 ## 4. Points d'équipe

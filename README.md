@@ -36,10 +36,10 @@ Détails : [`fiche-besoin.yaml`](fiche-besoin.yaml) (v1.1) et [`sources.md`](sou
 | P2 | n8n : collecte, classement via Hermes, alertes (workflow 1) | Bertrand | @CodeBertrand |
 | P3 | Registre Google Sheets et export (workflow 2) | Calixta | @CalixtaND |
 | P4 | Hermes Agent : classement, rédaction, fiches Obsidian, envoi sur 3 canaux | Cédric | @Cedvianney |
-| P5 | Obsidian (organisation du coffre), Notion et publication (workflow 3) | Alysée | @alyzee-chan |
+| P5 | Obsidian (organisation du coffre), Notion et publication (workflow 3) | Alyzée | @alyzee-chan |
 | P6 | GitHub, sécurité et soutenance | Chloé | @Helena14-K |
 
-Machine hôte (n8n + Hermes) : PC d'Alysée.
+Machine hôte (n8n + Hermes) : PC d'Alyzée.
 
 ## 3. Les 6 étapes du cycle de veille dans notre chaîne
 
@@ -49,7 +49,7 @@ Machine hôte (n8n + Hermes) : PC d'Alysée.
 | 2. Sourcing | 12 sources justifiées et testées | Carte des sources, Inoreader | Luc | `sources.md`, `carte-sources.png`, `mes-flux.opml` |
 | 3. Collecte | Lire les sources chaque jour, filtrer, dédoublonner ; classement rapide par Hermes | n8n (workflow 1), Hermes via HTTP, Google Sheets | Bertrand, Cédric, Calixta | `n8n/collecte.json`, registre |
 | 4. Analyse | Score sur 10 et décision de chaque élément ; Hermes rédige le brouillon et les fiches Obsidian | Registre, n8n (workflow 2), Hermes | Toute l'équipe, Calixta, Cédric | `veille/`, `brouillons/`, `coffre/` |
-| 5. Diffusion | Relecture du brief, envoi sur 3 canaux, publication dans Notion | Hermes (cron), n8n (workflow 3), Notion | Binôme de la semaine, Cédric, Alysée | `valides/`, `n8n/publication.json` |
+| 5. Diffusion | Relecture du brief, envoi sur 3 canaux, publication dans Notion | Hermes (cron), n8n (workflow 3), Notion | Binôme de la semaine, Cédric, Alyzée | `valides/`, `n8n/publication.json` |
 | 6. Retour | Retirer les sources inutiles, ajuster mots-clés et catégories, bilan | Point d'équipe du dimanche | Luc, toute l'équipe | `planning.md`, `bilan.md`, historique Git |
 
 ## 4. Schéma de la chaîne
@@ -135,7 +135,7 @@ Puis ouvrir http://localhost:5678 et importer les workflows du dossier `n8n/` (m
 
 L'option `NODES_EXCLUDE` réactive le nœud **Local File Trigger** (désactivé par défaut depuis n8n 2),
 nécessaire au workflow de publication, tout en laissant **Execute Command** désactivé : n8n ne peut pas
-lancer de commandes sur la machine hôte. **Sous Windows avec Git Bash ou MSYS2 (machine hôte d'Alysée)** : Git Bash transforme les chemins qui
+lancer de commandes sur la machine hôte. **Sous Windows avec Git Bash ou MSYS2 (machine hôte d'Alyzée)** : Git Bash transforme les chemins qui
 commencent par `/` (par exemple `/home/node/veille` devient `C:/Program Files/Git/home/node/veille`), ce qui
 casse le montage du dépôt. Il faut désactiver cette conversion et donner à Docker le chemin au format Windows :
 
@@ -170,14 +170,14 @@ Aucun jeton n'est écrit ici.
 | Service | Responsable | Étapes | État |
 |---------|-------------|--------|------|
 | Dépôt GitHub | Chloé | Dépôt privé, invitations, `.gitignore`, `.env.example`, dossiers | ⬜ |
-| Docker et machine hôte | Alysée | Docker Desktop installé, dépôt cloné, PC allumé chaque jour à 8 h | ⬜ |
+| Docker et machine hôte | Alyzée | Docker Desktop installé, dépôt cloné, PC allumé chaque jour à 8 h | ⬜ |
 | Google Sheets | Calixta | Projet Google Cloud, API Sheets, compte de service, clé dans un credential n8n, Sheet partagé avec le compte de service | ⬜ |
 | Modèle de langage | Cédric | Clé OpenRouter ou Gemini (ou Ollama en local), dans `~/.hermes/.env` | ⬜ |
 | Hermes : point d'entrée HTTP | Cédric | Activer l'adresse que n8n appelle pour le classement (voir la documentation de Hermes) | ⬜ |
 | Telegram | Cédric, Bertrand | Bot créé avec @BotFather ; jeton dans `~/.hermes/.env` et dans un credential n8n | ⬜ |
 | Discord | Cédric, Bertrand | Webhook ou bot du salon ; passerelle Hermes et nœud Discord de n8n | ⬜ |
 | WhatsApp | Cédric | Passerelle WhatsApp de Hermes (vérifier dans sa documentation) | ⬜ |
-| Notion | Alysée | Intégration interne, jeton dans un credential n8n, pages partagées avec l'intégration | ⬜ |
+| Notion | Alyzée | Intégration interne, jeton dans un credential n8n, pages partagées avec l'intégration | ⬜ |
 
 ## 8. Règles de l'équipe
 

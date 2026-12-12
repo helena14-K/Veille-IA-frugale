@@ -60,7 +60,7 @@ score limité entre 0 et 10, taille positive, ligne d'en-tête figée.
 
 Chaque jour, la personne de garde qualifie les nouveaux éléments :
 
-lundi Luc, mardi Bertrand, mercredi Calixta, jeudi Cédric, vendredi Alysée, samedi Chloé.
+lundi Luc, mardi Bertrand, mercredi Calixta, jeudi Cédric, vendredi Alyzée, samedi Chloé.
 
 Les éléments du dimanche sont traités le lundi avant l'export.
 
