@@ -1,9 +1,9 @@
 [
   {
-    "updatedAt": "2026-12-12T13:24:47.182Z",
+    "updatedAt": "2026-12-12T14:49:34.342Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
-    "name": "Collecte veille IA frugale.",
+    "name": "Collecte veille IA frugale",
     "description": null,
     "active": false,
     "isArchived": false,
@@ -32,8 +32,8 @@
         "type": "n8n-nodes-base.manualTrigger",
         "typeVersion": 1,
         "position": [
-          -448,
-          544
+          -320,
+          -336
         ],
         "id": "c773f014-b809-4e28-bae5-0ed30e07b6af",
         "name": "Tester à la main"
@@ -55,7 +55,7 @@
       },
       {
         "parameters": {
-          "jsCode": "return [\n  { json: { source: 'GitHub Releases llama.cpp', type: 'release', url: 'https://github.com/ggml-org/llama.cpp/releases.atom' } },\n  { json: { source: 'GitHub Releases Ollama', type: 'release', url: 'https://github.com/ollama/ollama/releases.atom' } },\n  { json: { source: 'GitHub Releases ONNX Runtime', type: 'release', url: 'https://github.com/microsoft/onnxruntime/releases.atom' } },\n  { json: { source: 'PyPI onnxruntime', type: 'release', url: 'https://pypi.org/rss/project/onnxruntime/releases.xml' } },\n  { json: { source: 'PyPI llama-cpp-python', type: 'release', url: 'https://pypi.org/rss/project/llama-cpp-python/releases.xml' } },\n  { json: { source: 'arXiv cs.LG', type: 'article', url: 'https://rss.arxiv.org/rss/cs.LG' } },\n  { json: { source: 'arXiv cs.CL', type: 'article', url: 'https://rss.arxiv.org/rss/cs.CL' } },\n  { json: { source: 'Blog Hugging Face', type: 'article', url: 'https://huggingface.co/blog/feed.xml' } },\n  { json: { source: 'Reddit r/LocalLLaMA', type: 'signal', url: 'https://www.reddit.com/r/LocalLLaMA/.rss' } }\n];"
+          "jsCode": "return [\n  { json: { source: 'GitHub Releases llama.cpp', type: 'release', url: 'https://github.com/ggml-org/llama.cpp/releases.atom' } },\n  { json: { source: 'GitHub Releases Ollama', type: 'release', url: 'https://github.com/ollama/ollama/releases.atom' } },\n  { json: { source: 'GitHub Releases ONNX Runtime', type: 'release', url: 'https://github.com/microsoft/onnxruntime/releases.atom' } },\n  { json: { source: 'PyPI onnxruntime', type: 'release', url: 'https://pypi.org/rss/project/onnxruntime/releases.xml' } },\n  { json: { source: 'PyPI llama-cpp-python', type: 'release', url: 'https://pypi.org/rss/project/llama-cpp-python/releases.xml' } },\n  { json: { source: 'arXiv cs.LG', type: 'article', url: 'https://rss.arxiv.org/rss/cs.LG' } },\n  { json: { source: 'arXiv cs.CL', type: 'article', url: 'https://rss.arxiv.org/rss/cs.CL' } },\n  { json: { source: 'Blog Hugging Face', type: 'article', url: 'https://huggingface.co/blog/feed.xml' } },\n];"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -121,16 +121,75 @@
       },
       {
         "parameters": {
-          "jsCode": "// Garde les éléments des 7 derniers jours qui concernent l'IA frugale\nconst limite = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);\n\n// Mots-clés de la fiche besoin\nconst motsCles = /\\b(cpu|quantiz\\w*|quantis\\w*|gguf|q4\\w*|q8\\w*|small language models?|slm|on-device|offline|edge|low[- ]memory|ram|distill\\w*|breaking|deprecat\\w*|security|cve-\\d+)\\b/i;\n\n// Sources très bavardes : on n'y garde que ce qui contient un mot-clé\nconst sourcesFiltrees = ['GitHub Releases llama.cpp', 'arXiv cs.LG', 'arXiv cs.CL', 'Blog Hugging Face', 'Reddit r/LocalLLaMA'];\n\nreturn $input.all().filter(item => {\n  const e = item.json;\n  if (!e.lien || !e.titre) return false;       // éléments en erreur ou vides\n  if (!e.date || e.date < limite) return false; // plus vieux que 7 jours\n  if (!sourcesFiltrees.includes(e.source)) return true; // Ollama, ONNX, PyPI : on garde tout\n  const texte = `${e.titre} ${e.resume}`;\n  // llama.cpp : on garde aussi l'ajout de nouveaux modèles (« model: add ... »)\n    if (e.source === 'GitHub Releases llama.cpp' && /\\b(macos|windows|ci|workflow|job|build|tests?)\\b/i.test(e.titre)) return false;\n  if (e.source === 'GitHub Releases llama.cpp' && /\\bmodel\\s*:/i.test(texte)) return true;\n  return motsCles.test(texte);\n});"
+          "jsCode": "// Garde les éléments des 7 derniers jours qui concernent l'IA frugale\nconst limite = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);\n\n// Mots-clés de la fiche besoin (pour les releases llama.cpp)\nconst motsCles = /\\b(cpu|quantiz\\w*|quantis\\w*|gguf|q4\\w*|q8\\w*|small language models?|slm|on-device|offline|edge|low[- ]memory|ram|distill\\w*|breaking|deprecat\\w*|security|cve-\\d+)\\b/i;\n\n// Mots-clés plus stricts pour les articles (arXiv, Hugging Face)\nconst motsClesArticles = /\\b(quantiz\\w*|quantis\\w*|gguf|low[- ]bit|[248][- ]bit|int[48]|small language models?|slms?|on-device|edge devices?|cpu|low[- ]memory|memory[- ]efficient|efficient inference|pruning|knowledge distillation|distillation)\\b/i;\n\n// Sources très bavardes : on n'y garde que ce qui contient un mot-clé\nconst sourcesFiltrees = ['GitHub Releases llama.cpp', 'arXiv cs.LG', 'arXiv cs.CL', 'Blog Hugging Face', 'HF Daily Papers'];\nconst sourcesArticles = ['arXiv cs.LG', 'arXiv cs.CL', 'Blog Hugging Face', 'HF Daily Papers'];\n\nreturn $input.all().filter(item => {\n  const e = item.json;\n  if (!e.lien || !e.titre) return false;       // éléments en erreur ou vides\n  if (!e.date || e.date < limite) return false; // plus vieux que 7 jours\n  if (!sourcesFiltrees.includes(e.source)) return true; // Ollama, ONNX, PyPI, modèles GGUF : on garde tout\n  const texte = `${e.titre} ${e.resume}`;\n  // Articles : liste stricte\n  if (sourcesArticles.includes(e.source)) return motsClesArticles.test(texte);\n  // llama.cpp : on retire le bruit (CI, builds) et on garde l'ajout de modèles\n  if (e.source === 'GitHub Releases llama.cpp' && /\\b(macos|windows|ci|workflow|job|build|tests?)\\b/i.test(e.titre)) return false;\n  if (e.source === 'GitHub Releases llama.cpp' && /\\bmodel\\s*:/i.test(texte)) return true;\n  return motsCles.test(texte);\n});"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          656,
+          688,
           -144
         ],
         "id": "e50f7a9d-2510-4df1-a3f8-47a4fdab337b",
         "name": "Filtrer par date et mots-clés"
+      },
+      {
+        "parameters": {
+          "url": "https://huggingface.co/api/models?library=gguf&sort=trendingScore&direction=-1&limit=20",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            }
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -352,
+          80
+        ],
+        "id": "7a5e3c6d-c98b-440e-8f2f-cb6b710fdc56",
+        "name": "Lire les modèles GGUF (Hugging Face)"
+      },
+      {
+        "parameters": {
+          "jsCode": "return $input.all().map(item => {\n  const p = item.json.paper || {};\n  return { json: {\n    source: 'HF Daily Papers',\n    type: 'article',\n    titre: item.json.title || p.title || '',\n    lien: p.id ? `https://huggingface.co/papers/${p.id}` : '',\n    date: (item.json.publishedAt || p.publishedAt || '').slice(0, 10),\n    resume: (p.summary || '').slice(0, 500),\n  } };\n});"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          144,
+          80
+        ],
+        "id": "7faf67c1-fd77-47d0-8705-0adebcb25282",
+        "name": "Normaliser les Daily Papers"
+      },
+      {
+        "parameters": {
+          "numberInputs": 3
+        },
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.3,
+        "position": [
+          480,
+          -448
+        ],
+        "id": "84938193-1b9b-4c68-8210-4395706a17fc",
+        "name": "Rassembler toutes les sources"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Transforme les modèles Hugging Face au format commun de la veille\nreturn $input.all()\n  .filter(item => (item.json.tags || []).includes('gguf')) // seulement les vrais modèles GGUF\n  .map(item => {\n    const m = item.json;\n    return {\n      json: {\n        source: 'HF Hub modèles GGUF',\n        type: 'modele',\n        titre: `Modèle GGUF : ${m.id}`,\n        lien: `https://huggingface.co/${m.id}`,\n        date: (m.createdAt || '').slice(0, 10),\n        resume: `${m.pipeline_tag || 'type non précisé'} · ${m.downloads || 0} téléchargements · ${m.likes || 0} likes · tags : ${(m.tags || []).slice(0, 8).join(', ')}`\n      }\n    };\n  });"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -208,
+          304
+        ],
+        "id": "cc70d6bf-ff12-441a-bc46-97abf787c6ff",
+        "name": "Normaliser les modèles GGUF"
       },
       {
         "parameters": {
@@ -141,11 +200,31 @@
         "type": "n8n-nodes-base.removeDuplicates",
         "typeVersion": 2,
         "position": [
-          880,
+          928,
           -144
         ],
         "id": "6e9afa03-c110-4936-8a2a-2d036408973c",
-        "name": "Remove Duplicates"
+        "name": "Garder seulement les nouveaux"
+      },
+      {
+        "parameters": {
+          "url": "https://huggingface.co/api/daily_papers",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            }
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -80,
+          80
+        ],
+        "id": "d07669c9-4776-43a6-b7dc-cc4461b81de9",
+        "name": "Lire les Daily Papers"
       }
     ],
     "connections": {
@@ -154,6 +233,16 @@
           [
             {
               "node": "Liste des flux RSS",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire les modèles GGUF (Hugging Face)",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire les Daily Papers",
               "type": "main",
               "index": 0
             }
@@ -165,6 +254,16 @@
           [
             {
               "node": "Liste des flux RSS",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire les modèles GGUF (Hugging Face)",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire les Daily Papers",
               "type": "main",
               "index": 0
             }
@@ -197,7 +296,7 @@
         "main": [
           [
             {
-              "node": "Filtrer par date et mots-clés",
+              "node": "Rassembler toutes les sources",
               "type": "main",
               "index": 0
             }
@@ -208,7 +307,62 @@
         "main": [
           [
             {
-              "node": "Remove Duplicates",
+              "node": "Garder seulement les nouveaux",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lire les modèles GGUF (Hugging Face)": {
+        "main": [
+          [
+            {
+              "node": "Normaliser les modèles GGUF",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Normaliser les Daily Papers": {
+        "main": [
+          [
+            {
+              "node": "Rassembler toutes les sources",
+              "type": "main",
+              "index": 2
+            }
+          ]
+        ]
+      },
+      "Rassembler toutes les sources": {
+        "main": [
+          [
+            {
+              "node": "Filtrer par date et mots-clés",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Normaliser les modèles GGUF": {
+        "main": [
+          [
+            {
+              "node": "Rassembler toutes les sources",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Lire les Daily Papers": {
+        "main": [
+          [
+            {
+              "node": "Normaliser les Daily Papers",
               "type": "main",
               "index": 0
             }
@@ -224,9 +378,9 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "941a2558-2c96-462f-b5cf-4ed9a8704984",
+    "versionId": "e64f82f6-736e-454c-aff0-0ef2e098ab78",
     "activeVersionId": null,
-    "versionCounter": 52,
+    "versionCounter": 125,
     "triggerCount": 0,
     "sourceWorkflowId": null,
     "tags": [],
