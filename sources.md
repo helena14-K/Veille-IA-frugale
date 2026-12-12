@@ -23,7 +23,7 @@ Cette carte correspond à l'**étape 2 du cycle de veille : le sourcing**.
 | 9 | arXiv cs.CL (langage) | Primaire | RSS | https://rss.arxiv.org/rss/cs.CL | Articles sur les petits modèles de langage |
 | 10 | Hugging Face Daily Papers | Secondaire | API JSON | https://huggingface.co/api/daily_papers | Sélection humaine des articles du jour, filtrée par nos mots-clés |
 | 11 | Blog Hugging Face | Secondaire | RSS | https://huggingface.co/blog/feed.xml | Annonces et tutoriels sur les petits modèles et la quantification |
-| 12 | Reddit r/LocalLLaMA | Tertiaire | RSS | https://www.reddit.com/r/LocalLLaMA/.rss | Communauté qui teste les modèles en local ; retours rapides, signaux faibles à recouper |
+| 12 | Reddit r/LocalLLaMA | Tertiaire | RSS | https://www.reddit.com/r/LocalLLaMA/.rss | Communauté qui teste les modèles en local ; retours rapides, signaux faibles à recouper. **Suivi à la main dans Inoreader uniquement** (bloqué dans n8n, voir section 3) |
 
 Bilan : 9 sources primaires, 2 secondaires, 1 tertiaire ; 4 formats (Atom, RSS, API JSON, page web).
 
@@ -38,7 +38,7 @@ Pourquoi GitHub **et** PyPI pour ONNX Runtime : PyPI dit **qu'une** version est 
 |----------|---------|------------------|
 | À automatiser en priorité (fiable et pertinent) | GitHub llama.cpp, GitHub Ollama, Bibliothèque Ollama, HF Hub modèles GGUF, PyPI llama-cpp-python, GitHub ONNX Runtime, PyPI onnxruntime | Collecte automatique quotidienne dans n8n |
 | À surveiller de loin (fiable mais peu ciblé) | arXiv cs.LG, arXiv cs.CL, HF Daily Papers, Blog Hugging Face | Collecte avec filtre strict sur les mots-clés de la fiche besoin |
-| Signaux à recouper (pertinent mais peu fiable) | Reddit r/LocalLLaMA | Liste des signaux faibles, jamais diffusé sans confirmation par une source primaire |
+| Signaux à recouper (pertinent mais peu fiable) | Reddit r/LocalLLaMA | Suivi manuel dans Inoreader ; liste des signaux faibles, jamais diffusé sans confirmation par une source primaire |
 | À écarter (ni fiable ni pertinent) | Tutoriels « IA sans GPU » sans auteur ni source, vidéos promotionnelles | Non suivis : souvent recopiés, parfois générés par IA, versions inventées |
 
 Pourquoi arXiv est « de loin » alors qu'il est primaire : des centaines d'articles par jour, dont une petite
@@ -63,12 +63,12 @@ signaux), puis lecture des publications récentes. Liste exportée : `mes-flux.o
 | arXiv cs.LG | Oui | **Des centaines d'articles par jour** ; sur un échantillon de 47 titres, 1 ou 2 seulement liés au sujet | Peu ciblé | Conservé avec **filtre strict** sur les mots-clés |
 | arXiv cs.CL | Oui | Gros volume en semaine ; **vide le week-end** (pas d'annonces arXiv le samedi et le dimanche) | Peu ciblé | Conservé avec filtre strict ; ne pas s'inquiéter d'un flux vide le week-end |
 | Blog Hugging Face | Oui | 2 à 3 articles par jour | En partie : par exemple « Qwen 4 on-device » (4 déc.), « Ash … built for the edge » (4 déc.), petits modèles sur matériel local (9 déc.) | Conservé avec filtre sur les mots-clés |
-| Reddit r/LocalLLaMA | Oui (dans Inoreader) | Très actif, plusieurs messages par heure | Signaux faibles | Conservé comme source tertiaire, jamais diffusé sans recoupement |
+| Reddit r/LocalLLaMA | Oui dans Inoreader ; **non dans n8n (erreur 404)** | Très actif, plusieurs messages par heure | Signaux faibles | **Retiré de la collecte automatique** : Reddit bloque les requêtes venant d'un serveur et limite l'aspiration dans ses conditions d'utilisation. Suivi à la main dans Inoreader, jamais diffusé sans recoupement |
 
 Les sources en API JSON (HF Hub, Daily Papers) et en page web (Bibliothèque Ollama) ne se lisent pas dans un
 lecteur RSS : elles seront testées directement dans n8n par Bertrand.
 
-**Conclusions du test** : les 9 flux fonctionnent. Deux sources demandent un filtre dès la collecte
+**Conclusions du test** : les 9 flux fonctionnent dans Inoreader ; 8 sur 9 fonctionnent dans n8n (Reddit bloqué). Deux sources demandent un filtre dès la collecte
 (llama.cpp à cause du nombre de versions, arXiv à cause du volume hors sujet). Les flux PyPI sont calmes
 (une version par mois environ) : ils servent surtout aux alertes de mise à jour.
 
@@ -76,10 +76,14 @@ lecteur RSS : elles seront testées directement dans n8n par Bertrand.
 
 - Toutes les sources sont publiques et proposent un flux ou une API : pas d'aspiration de pages, sauf la
   bibliothèque Ollama. Avant de la collecter, lire `https://ollama.com/robots.txt` et respecter ses règles.
-- Reddit : on ne garde que le titre et le lien des messages, jamais le nom des auteurs (RGPD).
+- Reddit : ses conditions d'utilisation limitent l'aspiration automatique, et il bloque les requêtes de notre
+  serveur n8n. Il n'est donc **pas collecté automatiquement** : lecture manuelle dans Inoreader. Si un message
+  est cité, on garde seulement le titre et le lien, jamais le nom de l'auteur (RGPD).
 - Dans les briefs, on résume et on cite la source ; on ne recopie jamais un article entier (droit d'auteur).
 
 ## 5. Historique des modifications
 
 - 2026-12-12 : première carte de 12 sources pour le sujet IA frugale.
 - 2026-12-12 : test manuel des 9 flux RSS et Atom dans Inoreader ; filtres décidés pour llama.cpp et arXiv.
+- 2026-12-12 : flux Reddit bloqué dans n8n (erreur 404) ; retiré de la collecte automatique, conservé en suivi
+  manuel dans Inoreader (constat de Bertrand lors de la construction du workflow de collecte).
