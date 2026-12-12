@@ -1,0 +1,173 @@
+# Veille IA frugale : modèles et outils légers pour les connexions et le matériel limités
+
+Projet final · Veille technologique · Bachelor 3 IABD · Keyce · 2026-2027
+Enseignant : Evaris Fomekong
+
+Chaîne de veille automatisée qui surveille chaque jour les modèles et outils d'IA capables de tourner sur un PC
+modeste, sans carte graphique et avec peu de connexion (llama.cpp, Ollama, GGUF, petits modèles ouverts,
+ONNX Runtime). Chaque lundi, elle produit un brief relu par l'équipe et l'envoie sur Telegram, Discord et WhatsApp.
+
+---
+
+## 1. Le problème que résout notre veille
+
+Un étudiant ou une PME au Cameroun veut utiliser l'IA mais n'a **ni carte graphique ni bonne connexion**.
+Il ne sait pas quel modèle peut tourner sur son PC, combien de Mo il faudra télécharger, ni quel outil choisir.
+Chaque semaine sortent de nouveaux modèles et de nouvelles versions.
+
+Notre veille fait ce tri à sa place et lui dit chaque semaine, en une page : quel modèle léger essayer, **quelle
+taille il fait et quelle mémoire il demande**, et quelle mise à jour faire.
+
+| | |
+|---|---|
+| **Question de veille** | Quel modèle ou outil léger peut tourner sur un PC modeste, avec peu de connexion ? |
+| **Destinataire** | Étudiants et PME qui n'ont ni carte graphique ni bonne bande passante |
+| **Produits suivis** | llama.cpp, Ollama, quantification (GGUF), petits modèles ouverts, ONNX Runtime |
+| **Livrables** | Alertes et brief hebdomadaire sur Telegram, Discord et WhatsApp ; espace Notion (Briefs, Radar, Modèles suivis, À propos) ; fiches Obsidian |
+
+Détails : [`fiche-besoin.yaml`](fiche-besoin.yaml) (v1.1) et [`sources.md`](sources.md)
+(12 sources justifiées, carte fiabilité × pertinence, cadre légal).
+
+## 2. L'équipe
+
+| Rôle | Mission | Membre | GitHub |
+|------|---------|--------|--------|
+| P1 | Chef de projet et cadrage | Luc | @Luc2005344 |
+| P2 | n8n : collecte, classement via Hermes, alertes (workflow 1) | Bertrand | @CodeBertrand |
+| P3 | Registre Google Sheets et export (workflow 2) | Calixta | @CalixtaND |
+| P4 | Hermes Agent : classement, rédaction, fiches Obsidian, envoi sur 3 canaux | Cédric | @Cedvianney |
+| P5 | Obsidian (organisation du coffre), Notion et publication (workflow 3) | Alysée | @alyzee-chan |
+| P6 | GitHub, sécurité et soutenance | Chloé | @Helena14-K |
+
+Machine hôte (n8n + Hermes) : PC d'Alysée.
+
+## 3. Les 6 étapes du cycle de veille dans notre chaîne
+
+| Étape du cycle | Ce qu'on fait | Outil | Responsable | Trace dans le dépôt |
+|----------------|---------------|-------|-------------|---------------------|
+| 1. Besoin | Pour qui, sur quoi, pour décider quoi | Fiche YAML | Luc | `fiche-besoin.yaml` |
+| 2. Sourcing | 12 sources justifiées et testées | Carte des sources, Inoreader | Luc | `sources.md`, `carte-sources.png`, `mes-flux.opml` |
+| 3. Collecte | Lire les sources chaque jour, filtrer, dédoublonner ; classement rapide par Hermes | n8n (workflow 1), Hermes via HTTP, Google Sheets | Bertrand, Cédric, Calixta | `n8n/collecte.json`, registre |
+| 4. Analyse | Score sur 10 et décision de chaque élément ; Hermes rédige le brouillon et les fiches Obsidian | Registre, n8n (workflow 2), Hermes | Toute l'équipe, Calixta, Cédric | `veille/`, `brouillons/`, `coffre/` |
+| 5. Diffusion | Relecture du brief, envoi sur 3 canaux, publication dans Notion | Hermes (cron), n8n (workflow 3), Notion | Binôme de la semaine, Cédric, Alysée | `valides/`, `n8n/publication.json` |
+| 6. Retour | Retirer les sources inutiles, ajuster mots-clés et catégories, bilan | Point d'équipe du dimanche | Luc, toute l'équipe | `planning.md`, `bilan.md`, historique Git |
+
+## 4. Schéma de la chaîne
+
+```
+Sources (RSS, Atom, API, page web)
+   │  chaque jour à 8 h
+   ▼
+n8n (workflow 1) : collecte, filtre, dédoublonne
+   │  requête HTTP vers Hermes : classement urgent / à lire / hors sujet
+   ├──► Telegram + Discord + WhatsApp : alerte si urgent
+   ▼
+Google Sheets : registre ◄── ÉQUIPE : score sur 10, décision, taille du modèle
+   │  chaque lundi 8 h, n8n (workflow 2) exporte les éléments retenus
+   ▼
+veille/semaine-AAAA-MM-JJ.json
+   │  lundi 9 h, tâche cron Hermes + SKILL.md brief-veille
+   ├──► coffre/ : fiches Obsidian créées ou mises à jour (une par outil ou modèle)
+   ▼
+brouillons/brief-AAAA-MM-JJ.md
+   │
+   ▼
+BINÔME DE LA SEMAINE : relecture, corrections, déplacement dans valides/
+   │
+   ├──► n8n (workflow 3) : publication dans Notion (Briefs, Radar, Modèles suivis, À propos)
+   └──► tâche cron Hermes : message rédigé envoyé sur Telegram + Discord + WhatsApp
+```
+
+**Deux contrôles humains obligatoires** : la qualification de chaque élément dans le registre, et la relecture
+du brief. Hermes n'envoie et n8n ne publie **que les briefs présents dans `valides/`**.
+
+| Outil | Rôle |
+|-------|------|
+| n8n | Collecte, export du lundi, publication dans Notion (3 workflows) |
+| Hermes Agent | Classement rapide (appelé par n8n), rédaction du brief, fiches Obsidian, envoi sur 3 canaux |
+| Google Sheets | Registre de veille : une ligne par élément |
+| Obsidian | Carnet : une fiche par outil ou modèle suivi |
+| Notion | Vitrine pour le destinataire, sur plusieurs pages |
+| Telegram, Discord, WhatsApp | Alertes urgentes et brief hebdomadaire |
+| GitHub | Traçabilité : tout est versionné |
+
+## 5. Structure du dépôt
+
+```
+veille-ia-frugale/
+├── README.md
+├── fiche-besoin.yaml
+├── sources.md
+├── carte-sources.png
+├── mes-flux.opml
+├── planning.md
+├── bilan.md
+├── n8n/                    # collecte.json, export.json, publication.json
+├── hermes/skills/
+│   ├── classement/SKILL.md     # classement rapide appelé par n8n
+│   └── brief-veille/SKILL.md   # rédaction du brief, fiches Obsidian, message des canaux
+├── coffre/                 # coffre Obsidian (fiches créées par Hermes, modèles)
+├── veille/                 # fichiers exportés par n8n chaque lundi
+├── brouillons/             # briefs écrits par Hermes
+├── valides/                # briefs relus et corrigés par l'équipe
+├── .env.example
+└── .gitignore
+```
+
+## 6. Mode d'emploi
+
+### Lancer n8n (sur la machine hôte)
+
+Depuis le dossier qui contient le dépôt :
+
+```bash
+docker volume create n8n_data
+docker run -it --rm --name n8n -p 5678:5678 \
+  -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala \
+  -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille \
+  -v n8n_data:/home/node/.n8n \
+  -v ./veille-ia-frugale:/home/node/veille \
+  docker.n8n.io/n8nio/n8n:stable
+```
+
+Puis ouvrir http://localhost:5678 et importer les workflows du dossier `n8n/` (menu ⋯ → Import from File).
+
+### Le cycle de chaque semaine
+
+| Quand | Qui | Quoi |
+|-------|-----|------|
+| Chaque jour, 8 h | n8n + Hermes | Collecte, classement, ajout au registre, alerte si urgent |
+| Chaque jour | Membre de garde | Score, décision et taille des nouveaux éléments |
+| Lundi, 8 h | n8n | Export des éléments retenus dans `veille/` |
+| Lundi, 9 h | Hermes | Fiches Obsidian et brouillon dans `brouillons/` |
+| Lundi / mardi | Binôme | Relecture, commit, déplacement dans `valides/`, commit |
+| Aussitôt | n8n | Publication dans Notion |
+| Mardi, 18 h | Hermes | Message du brief sur Telegram, Discord et WhatsApp |
+
+## 7. Configuration des connexions
+
+Chaque responsable coche « État » quand c'est fait et corrige les étapes si la réalité a été différente.
+Aucun jeton n'est écrit ici.
+
+| Service | Responsable | Étapes | État |
+|---------|-------------|--------|------|
+| Dépôt GitHub | Chloé | Dépôt privé, invitations, `.gitignore`, `.env.example`, dossiers | ⬜ |
+| Docker et machine hôte | Alysée | Docker Desktop installé, dépôt cloné, PC allumé chaque jour à 8 h | ⬜ |
+| Google Sheets | Calixta | Projet Google Cloud, API Sheets, compte de service, clé dans un credential n8n, Sheet partagé avec le compte de service | ⬜ |
+| Modèle de langage | Cédric | Clé OpenRouter ou Gemini (ou Ollama en local), dans `~/.hermes/.env` | ⬜ |
+| Hermes : point d'entrée HTTP | Cédric | Activer l'adresse que n8n appelle pour le classement (voir la documentation de Hermes) | ⬜ |
+| Telegram | Cédric, Bertrand | Bot créé avec @BotFather ; jeton dans `~/.hermes/.env` et dans un credential n8n | ⬜ |
+| Discord | Cédric, Bertrand | Webhook ou bot du salon ; passerelle Hermes et nœud Discord de n8n | ⬜ |
+| WhatsApp | Cédric | Passerelle WhatsApp de Hermes (vérifier dans sa documentation) | ⬜ |
+| Notion | Alysée | Intégration interne, jeton dans un credential n8n, pages partagées avec l'intégration | ⬜ |
+
+## 8. Règles de l'équipe
+
+- **Aucun secret dans le dépôt** : les jetons vont dans les credentials de n8n ou dans `~/.hermes/.env`.
+  Vérifier avec `git diff --staged` avant chaque commit.
+- Avec un modèle cloud gratuit, on n'envoie **que des contenus publics**.
+- Hermes ne diffuse que les briefs de `valides/`. Les droits de ses tâches planifiées sont limités au strict
+  nécessaire (lecture et écriture de fichiers, envoi sur les canaux).
+- Chacun commite son propre travail, avec son propre compte, au fil de l'eau.
+- Messages de commit : `type(portée): description`, par exemple `feat(n8n): filtre des versions de llama.cpp`.
+  Un brouillon et sa version validée font l'objet de deux commits distincts.
