@@ -1,0 +1,20 @@
+# Secrets : ne jamais commiter
+.env
+*.env
+!.env.example
+credentials/
+*service-account*.json
+*credentials*.json
+*.pem
+*.key
+
+# Obsidian : fichiers propres à chaque ordinateur
+coffre/.obsidian/workspace*
+coffre/.obsidian/cache
+.obsidian/workspace*
+.obsidian/cache
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
