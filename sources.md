@@ -17,7 +17,7 @@ Cette carte correspond à l'**étape 2 du cycle de veille : le sourcing**.
 | 3 | GitHub Releases ONNX Runtime | Primaire | Atom | https://github.com/microsoft/onnxruntime/releases.atom | Moteur d'exécution léger de Microsoft, utilisé aussi sur mobile |
 | 4 | PyPI onnxruntime | Primaire | RSS | https://pypi.org/rss/project/onnxruntime/releases.xml | Version Python d'ONNX Runtime : savoir quand mettre à jour |
 | 5 | PyPI llama-cpp-python | Primaire | RSS | https://pypi.org/rss/project/llama-cpp-python/releases.xml | Pour utiliser llama.cpp depuis Python dans un projet étudiant |
-| 6 | Hugging Face Hub : modèles GGUF récents | Primaire | API JSON | https://huggingface.co/api/models?library=gguf&sort=createdAt&direction=-1&limit=50 | Nouveaux modèles déjà quantifiés, prêts pour un PC modeste |
+| 6 | Hugging Face Hub : modèles GGUF en tendance | Primaire | API JSON | https://huggingface.co/api/models?library=gguf&sort=trendingScore&direction=-1&limit=20 | Modèles déjà quantifiés, prêts pour un PC modeste ; la tendance montre ceux qui intéressent vraiment la communauté |
 | 7 | Bibliothèque de modèles Ollama | Primaire | Page web | https://ollama.com/library?sort=newest | Nouveaux modèles disponibles dans Ollama, **avec leur taille de téléchargement** ; pas de flux, donc extraction de la page |
 | 8 | arXiv cs.LG (apprentissage) | Primaire | RSS | https://rss.arxiv.org/rss/cs.LG | Articles sur la quantification, la distillation, les petits modèles |
 | 9 | arXiv cs.CL (langage) | Primaire | RSS | https://rss.arxiv.org/rss/cs.CL | Articles sur les petits modèles de langage |
@@ -87,3 +87,5 @@ lecteur RSS : elles seront testées directement dans n8n par Bertrand.
 - 2026-12-12 : test manuel des 9 flux RSS et Atom dans Inoreader ; filtres décidés pour llama.cpp et arXiv.
 - 2026-12-12 : flux Reddit bloqué dans n8n (erreur 404) ; retiré de la collecte automatique, conservé en suivi
   manuel dans Inoreader (constat de Bertrand lors de la construction du workflow de collecte).
+- 2026-12-12 : API Hugging Face : passage des 50 derniers modèles GGUF créés aux 20 modèles GGUF en tendance
+  (des centaines de copies quantifiées sont publiées chaque jour, trop de bruit ; constat de Bertrand).
