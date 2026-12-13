@@ -32,7 +32,7 @@ Cette compétence a deux tâches. La tâche planifiée précise laquelle exécut
    Il n'y a pas de résumé : ce que tu écris sur un élément vient **uniquement** de son titre et de son
    commentaire. Le commentaire de l'équipe l'emporte toujours sur `raison_ia`.
 3. Range chaque élément dans une rubrique, avec ces règles, dans cet ordre :
-   - `categorie_ia` vaut « hors sujet » et le commentaire ne dit pas le contraire : n'écris rien sur cet élément ;
+   - tous les éléments du fichier ont été retenus par l'équipe : n'en saute aucun, même si `categorie_ia` vaut « hors sujet » (l'avis de l'IA n'est qu'indicatif) ;
    - le commentaire commence par « Signal faible » : rubrique « Signaux faibles » ;
    - `categorie_ia` vaut « urgent » : rubrique « Urgent » ;
    - la source commence par « arXiv », « Blog » ou « HF Daily Papers » : rubrique « À lire » ;
