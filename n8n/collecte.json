@@ -1,11 +1,11 @@
 [
   {
-    "updatedAt": "2026-12-12T20:51:50.625Z",
+    "updatedAt": "2026-12-13T06:34:21.646Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
     "description": null,
-    "active": false,
+    "active": true,
     "isArchived": false,
     "nodes": [
       {
@@ -273,6 +273,147 @@
         ],
         "id": "d6738618-0a5f-45ed-af3b-9a257b461409",
         "name": "Lire la catégorie"
+      },
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc",
+            "mode": "list",
+            "cachedResultName": "Registre veille IA frugale",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "registre",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "date": "={{ $json.date }}",
+              "source": "={{ $json.source }}",
+              "titre": "={{ $json.titre }}",
+              "lien": "={{ $json.lien }}",
+              "categorie_ia": "={{ $json.categorie_ia }}",
+              "raison_ia": "={{ $json.raison_ia }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "date",
+                "displayName": "date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "source",
+                "displayName": "source",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "titre",
+                "displayName": "titre",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "lien",
+                "displayName": "lien",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "categorie_ia",
+                "displayName": "categorie_ia",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "score",
+                "displayName": "score",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "decision",
+                "displayName": "decision",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "commentaire",
+                "displayName": "commentaire",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "taille",
+                "displayName": "taille",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "raison_ia",
+                "displayName": "raison_ia",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          1600,
+          -144
+        ],
+        "id": "a927c33a-f145-4ecc-80a3-1112f0e17839",
+        "name": "Ajouter au registre",
+        "credentials": {
+          "googleApi": {
+            "id": "oLpmUtStPeRBvtL4",
+            "name": "Google - registre veille"
+          }
+        }
       }
     ],
     "connections": {
@@ -438,20 +579,42 @@
             }
           ]
         ]
+      },
+      "Lire la catégorie": {
+        "main": [
+          [
+            {
+              "node": "Ajouter au registre",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "settings": {
       "executionOrder": "v1",
       "binaryMode": "separate"
     },
-    "staticData": null,
-    "meta": null,
+    "staticData": {
+      "node:Chaque jour à 8 h": {
+        "recurrenceRules": [
+          null
+        ],
+        "recurrenceRuleSignatures": [
+          null
+        ]
+      }
+    },
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "430e5770-3187-4685-a7a5-1358f762c4b5",
-    "activeVersionId": null,
-    "versionCounter": 149,
-    "triggerCount": 0,
+    "versionId": "2129ca1b-5b35-412b-b143-2f2a08cb9a20",
+    "activeVersionId": "2129ca1b-5b35-412b-b143-2f2a08cb9a20",
+    "versionCounter": 174,
+    "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
     "shared": [
@@ -475,8 +638,8 @@
       }
     ],
     "versionMetadata": {
-      "name": null,
-      "description": null
+      "name": "Version 2129ca1b",
+      "description": ""
     }
   }
 ]
