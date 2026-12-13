@@ -190,7 +190,7 @@ Aucun jeton n'est écrit ici.
 - Messages de commit : `type(portée): description`, par exemple `feat(n8n): filtre des versions de llama.cpp`.
   Un brouillon et sa version validée font l'objet de deux commits distincts.
 
-## Machine hôte et fonctionnement automatique
+## 9. Machine hôte et fonctionnement automatique
 
 La chaîne tourne en continu sur le PC d'Alyzée (Windows, 64 Go de RAM, Docker Desktop). Ce PC doit rester allumé, session ouverte, sans mise en veille.
 
@@ -203,7 +203,7 @@ La chaîne tourne en continu sur le PC d'Alyzée (Windows, 64 Go de RAM, Docker 
 
 n8n tourne dans Docker avec `--restart always` : il redémarre seul avec Docker Desktop, qui démarre avec la session Windows.
 
-## Configuration des connexions
+## 10. Les connexions en détail
 
 Aucun secret n'est dans ce dépôt. Chaque jeton est rangé dans les credentials de n8n ou dans le dossier de données de Hermes.
 
@@ -218,7 +218,7 @@ Aucun secret n'est dans ce dépôt. Chaque jeton est rangé dans les credentials
 
 Les jetons ne passent que par message privé vers la personne qui configure la machine hôte, puis le message est supprimé. Ils seront régénérés après la soutenance.
 
-## Hermes sur la machine hôte
+## 11. Hermes sur la machine hôte
 
 - Hermes Agent v1.0.0, installé avec Hermes Desktop. Sous Windows, ses données sont dans `%LOCALAPPDATA%\hermes`, et non dans `~/.hermes`.
 - Hermes se lance toujours dans un terminal normal, jamais en administrateur.
@@ -233,7 +233,7 @@ copy /Y "hermes\skills\classement\SKILL.md" "%LOCALAPPDATA%\hermes\skills\veille
 - Tâche planifiée « Brief IA frugale - redaction du lundi » : `0 9 * * 1`, dossier de travail = racine du dépôt. Elle n'écrit rien si l'export de la semaine est absent ou vide.
 - Passerelle installée avec `hermes gateway install` : la tâche Windows `Hermes_Gateway` la relance à chaque ouverture de session.
 
-## 9. Bonus : l'appli mobile (PWA) et les notifications push
+## 12. Bonus : l'appli mobile (PWA) et les notifications push
 
 L'appli **Veille IA frugale** affiche les alertes urgentes et les briefs publiés, et fait sonner le téléphone à
 chaque nouveauté. C'est une application web installable (PWA) : pas de magasin d'applications à passer.
