@@ -122,7 +122,7 @@ Depuis le dossier qui contient le dépôt :
 
 ```bash
 docker volume create n8n_data
-docker run -it --rm --name n8n -p 5678:5678 \
+docker run -d --restart always --name n8n -p 5678:5678 \
   -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala \
   -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille \
   -e 'NODES_EXCLUDE=["n8n-nodes-base.executeCommand"]' \
@@ -141,7 +141,7 @@ casse le montage du dépôt. Il faut désactiver cette conversion et donner à D
 
 ```bash
 cd "/d/ANNEE 3 KEYCE/SEMESTRE 1/Veille Technologie/FINAL"
-MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille -e 'NODES_EXCLUDE=["n8n-nodes-base.executeCommand"]' -v n8n_data:/home/node/.n8n -v "$(pwd -W)/Veille-IA-frugale:/home/node/veille" docker.n8n.io/n8nio/n8n:stable
+MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" docker run -d --restart always --name n8n -p 5678:5678 -e GENERIC_TIMEZONE=Africa/Douala -e TZ=Africa/Douala -e N8N_RESTRICT_FILE_ACCESS_TO=/home/node/veille -e 'NODES_EXCLUDE=["n8n-nodes-base.executeCommand"]' -v n8n_data:/home/node/.n8n -v "$(pwd -W)/Veille-IA-frugale:/home/node/veille" docker.n8n.io/n8nio/n8n:stable
 ```
 
 Vérification du montage :
@@ -189,3 +189,46 @@ Aucun jeton n'est écrit ici.
 - Chacun commite son propre travail, avec son propre compte, au fil de l'eau.
 - Messages de commit : `type(portée): description`, par exemple `feat(n8n): filtre des versions de llama.cpp`.
   Un brouillon et sa version validée font l'objet de deux commits distincts.
+
+## Machine hôte et fonctionnement automatique
+
+La chaîne tourne en continu sur le PC d'Alyzée (Windows, 64 Go de RAM, Docker Desktop). Ce PC doit rester allumé, session ouverte, sans mise en veille.
+
+| Quand | Ce qui se passe tout seul |
+|-------|---------------------------|
+| Chaque jour à 8 h | n8n collecte, filtre, dédoublonne, fait classer chaque élément par Hermes, puis l'ajoute au registre Google Sheets |
+| Lundi à 8 h | n8n exporte les éléments « retenu » de la semaine dans `veille/semaine-AAAA-MM-JJ.json` |
+| Lundi à 9 h | Hermes rédige le brouillon dans `brouillons/` et met à jour les fiches du coffre Obsidian |
+| Après relecture | Le binôme déplace le brief dans `valides/` ; n8n crée la page dans Notion et prévient l'équipe |
+
+n8n tourne dans Docker avec `--restart always` : il redémarre seul avec Docker Desktop, qui démarre avec la session Windows.
+
+## Configuration des connexions
+
+Aucun secret n'est dans ce dépôt. Chaque jeton est rangé dans les credentials de n8n ou dans le dossier de données de Hermes.
+
+| Service | Ce qui a été créé | Où est le secret |
+|---------|-------------------|------------------|
+| Google Sheets | Projet Google Cloud `veille-ia-frugale`, API Google Sheets et Google Drive activées, compte de service `n8n-veille` ; le registre est partagé en Éditeur avec l'adresse de ce compte | Credential n8n « Google - registre veille » (mode Service Account) |
+| Notion | Connexion développeur « Veille IA frugale n8n » (jeton d'API ; lecture, mise à jour et insertion de contenu ; aucune information d'utilisateur), avec accès à la page « Veille IA frugale » | Credential n8n « Notion Veille IA frugale » |
+| Modèle de langage | Clé API Anthropic dédiée au projet, modèle Claude Sonnet 5.5 (effort medium), utilisé uniquement par Hermes. Seuls des contenus publics lui sont envoyés | Coffre d'identifiants de Hermes (`hermes auth add anthropic --type api-key`) |
+| n8n vers Hermes | Serveur API de Hermes, port 8642, accessible seulement depuis le PC hôte ; n8n l'appelle sur `http://host.docker.internal:8642/v1/chat/completions` | Clé du serveur API dans le `.env` de Hermes et credential n8n « Hermes API locale » (Header Auth) |
+| Telegram | Bot créé avec @BotFather, groupe de l'équipe, bot administrateur du groupe ; identifiant du groupe : `-1005833494783` | Credential n8n « Telegram - bot veille » |
+| Discord | Bot (à la demande de l'enseignant) sur le serveur « Veille IA frugale », salon `#veille-ia-frugale`, droits : envoyer des messages, joindre des fichiers, intégrer des liens, lire l'historique | Credential n8n du bot Discord |
+
+Les jetons ne passent que par message privé vers la personne qui configure la machine hôte, puis le message est supprimé. Ils seront régénérés après la soutenance.
+
+## Hermes sur la machine hôte
+
+- Hermes Agent v1.0.0, installé avec Hermes Desktop. Sous Windows, ses données sont dans `%LOCALAPPDATA%\hermes`, et non dans `~/.hermes`.
+- Hermes se lance toujours dans un terminal normal, jamais en administrateur.
+- Les compétences du dépôt sont copiées dans `%LOCALAPPDATA%\hermes\skills\veille-ia-frugale\`. Après chaque modification d'un `SKILL.md` dans le dépôt, il faut le recopier :
+
+```
+copy /Y "hermes\skills\brief-veille\SKILL.md" "%LOCALAPPDATA%\hermes\skills\veille-ia-frugale\brief-veille\SKILL.md"
+copy /Y "hermes\skills\classement\SKILL.md" "%LOCALAPPDATA%\hermes\skills\veille-ia-frugale\classement\SKILL.md"
+```
+
+- Droits limités : seuls les outils de fichiers, de compétences, de mémoire, de liste de tâches, de recherche dans les sessions et de questions sont activés. Recherche web, navigateur, terminal, exécution de code, contrôle de l'ordinateur, délégation, création de tâches planifiées et génération d'images sont désactivés (`hermes tools`).
+- Tâche planifiée « Brief IA frugale - redaction du lundi » : `0 9 * * 1`, dossier de travail = racine du dépôt. Elle n'écrit rien si l'export de la semaine est absent ou vide.
+- Passerelle installée avec `hermes gateway install` : la tâche Windows `Hermes_Gateway` la relance à chaque ouverture de session.
