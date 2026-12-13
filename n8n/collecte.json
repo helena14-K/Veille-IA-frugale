@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T15:54:31.115Z",
+    "updatedAt": "2026-12-13T18:16:46.804Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -452,7 +452,7 @@
       {
         "parameters": {
           "chatId": "-1005833494783",
-          "text": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "text": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}\n\n📲 Pour être toujours mieux informé, installe l'appli ou ouvre le site :\nhttps://alyzee-chan.github.io/veille-ia-frugale-app/#alertes",
           "additionalFields": {
             "appendAttribution": false
           }
@@ -488,7 +488,7 @@
             "mode": "id",
             "value": "1581597074166644803"
           },
-          "content": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "content": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}\n\n📲 Pour être toujours mieux informé, installe l'appli ou ouvre le site :\nhttps://alyzee-chan.github.io/veille-ia-frugale-app/#alertes",
           "options": {}
         },
         "type": "n8n-nodes-base.discord",
@@ -513,7 +513,7 @@
           "toEmail": "miomirisaki@gmail.com,ongolo98@gmail.com,lucantonym@gmail.com,helenamimboe5@gmail.com,hbdev40@gmail.com",
           "subject": "=🚨 Urgent – {{ $json.titre }}",
           "emailFormat": "text",
-          "text": "=Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "text": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}\n\n📲 Pour être toujours mieux informé, installe l'appli ou ouvre le site :\nhttps://alyzee-chan.github.io/veille-ia-frugale-app/#alertes",
           "options": {
             "appendAttribution": false
           }
@@ -757,9 +757,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "103ea705-79f7-4168-8720-48c9ab48d353",
-    "activeVersionId": "103ea705-79f7-4168-8720-48c9ab48d353",
-    "versionCounter": 222,
+    "versionId": "2b308f11-b605-493f-8446-eae61d5bc226",
+    "activeVersionId": "2b308f11-b605-493f-8446-eae61d5bc226",
+    "versionCounter": 225,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -784,7 +784,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version 103ea705",
+      "name": "Version 2b308f11",
       "description": ""
     }
   }
