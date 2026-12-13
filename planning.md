@@ -1,7 +1,7 @@
 # Planning du projet de veille IA frugale
 
-Tenu par : Luc (P1, chef de projet). Dernière mise à jour : 2026-12-12.
-Date de rendu et de soutenance : **à confirmer avec l'enseignant**.
+Tenu par : Luc (P1, chef de projet). Dernière mise à jour : 2026-12-13.
+Date de rendu et de soutenance : **lundi 14 décembre 2026, le matin** (avancée par l'enseignant).
 
 ## 1. Les grandes étapes
 
@@ -11,60 +11,54 @@ Légende : ✅ fait · 🟡 en cours · ⬜ à faire
 |---------|----------|--------------|------|
 | Sam. 12 déc. | Nouveau dépôt privé `Veille-IA-frugale`, `.gitignore`, `.env.example`, dossiers, contrôle des secrets | Chloé | ✅ |
 | Sam. 12 déc. | Fiche besoin validée par l'enseignant, 12 sources, carte, test Inoreader, README | Luc | ✅ |
-| 12 au 14 déc. | Docker installé sur le PC d'Alyzée, dépôt cloné, n8n lancé avec le dépôt monté | Alyzée | ✅ |
-| 12 au 14 déc. | Compte de service Google et registre Google Sheets (8 colonnes + taille), onglet indicateurs | Calixta | ✅ |
-| 12 au 14 déc. | Clé du modèle ; vérifier que Hermes peut être appelé en HTTP et envoyer sur WhatsApp | Luc (remplace Cédric), Alyzée | 🟡 |
-| 14 au 16 déc. | n8n sur le PC d'Alyzée ; workflow de collecte avec classement par Hermes | Bertrand, Luc | 🟡 |
-| **Mer. 16 déc.** | **La collecte tourne chaque jour à 8 h** et remplit le registre | Bertrand | ⬜ |
-| 16 au 20 déc. | Début des gardes du registre | Tous | ⬜ |
-| 16 au 20 déc. | Export du lundi (Calixta) ; SKILL.md, fiches Obsidian et crons (Luc, à la place de Cédric) ; Notion multi-pages et publication (Alyzée) | Calixta, Luc, Alyzée | 🟡 |
-| **Lun. 21 déc.** | **Premier brief** : brouillon Hermes, relecture, publication Notion, envoi sur 3 canaux | Binôme Luc + Cédric | ⬜ |
-| À partir du 28 déc. | Un brief par semaine ; améliorations (filtres, catégories, SKILL.md) ; Radar à jour | Tous | ⬜ |
-| Avant le rendu | Bilan, livrables rassemblés, support de soutenance, répétition | Luc, Calixta, Chloé, tous | ⬜ |
+| 12-13 déc. | Docker et n8n sur le PC d'Alyzée (machine hôte), dépôt monté, redémarrage automatique | Alyzée | ✅ |
+| 12-13 déc. | Compte de service Google, registre Google Sheets et onglet indicateurs | Calixta | ✅ |
+| 12-13 déc. | Hermes installé sur le PC hôte (clé du modèle, API locale, droits limités) | Alyzée, Luc (à la place de Cédric) | ✅ |
+| 12-13 déc. | Workflow de collecte avec classement par Hermes, publié ; collecte chaque jour à 8 h | Bertrand, Alyzée | ✅ |
+| 13 déc. | Export du lundi 8 h ; compétences Hermes ; brouillon du lundi 9 h ; publication Notion | Calixta, Luc, Alyzée | ✅ |
+| 13 déc. | Alertes et briefs sur Telegram, Discord et e-mail | Bertrand, Alyzée | ✅ |
+| 13 déc. | **Premier brief** (semaine du 13 déc.) : brouillon Hermes, relecture, `valides/`, publication sur 5 canaux | Alyzée | ✅ |
+| 13 déc. | Bonus : appli mobile (PWA), notifications push, appel téléphonique Asterisk | Alyzée | ✅ |
+| 13 déc. | Bilan, README, diaporama mis à jour | Luc, Calixta, Chloé | ✅ |
+| Lun. 14 déc. | Collecte 8 h, export 8 h, brouillon 9 h ; relecture en direct ; soutenance et démonstration | Tous | ⬜ |
+| Après le rendu | Régénérer toutes les clés (Telegram, Discord, Gmail, Google, GitHub, OneSignal) ; retirer le lien de démo | Bertrand, Alyzée, Chloé | ⬜ |
+| À partir du 21 déc. | Un brief par semaine ; améliorations (filtres, modèle local, WhatsApp) ; Radar à jour | Tous | ⬜ |
 
-> **Priorité absolue : la collecte quotidienne doit démarrer le mercredi 16 décembre au plus tard.**
-> La régularité est notée : l'historique n8n et les commits doivent couvrir toute la durée du projet.
+> **Lundi matin, avant la soutenance** : PC d'Alyzée allumé avec Docker, n8n et une fenêtre Ubuntu (Asterisk) ;
+> adresse IP vérifiée ; téléphones connectés à Linphone ; workflows publiés.
 
-> **Fêtes de fin d'année** : la chaîne continue de tourner pendant les vacances (PC d'Alyzée allumé).
-> Chacun prévient le groupe à l'avance s'il est absent et échange sa garde ou sa relecture.
+## 2. Garde du registre
 
-## 2. Garde du registre (à partir du mercredi 16 décembre)
-
-Chaque jour, la personne de garde ouvre le registre et remplit, pour chaque nouvel élément : le **score** sur 10
-(grille de la séance 1), la **décision** (retenu ou écarté), un **commentaire** et, pour un modèle, sa **taille**.
-Les éléments du dimanche sont traités le lundi avant l'export de 8 h.
+Chaque jour, la personne de garde ouvre le registre et remplit, pour chaque nouvel élément : le **score** sur 10,
+la **décision** (retenu ou écarté), un **commentaire** (« Signal faible : … » pour un signal faible) et, pour un modèle,
+sa **taille**. Les éléments du dimanche sont traités le lundi avant l'export de 8 h.
 
 | Lundi | Mardi | Mercredi | Jeudi | Vendredi | Samedi |
 |-------|-------|----------|-------|----------|--------|
 | Luc | Bertrand | Calixta | Cédric | Alyzée | Chloé |
 
-## 3. Relecture du brief (à partir du lundi 21 décembre)
+## 3. Relecture du brief
 
-Le binôme relit le brouillon de Hermes avec la liste de contrôle de la séance 2, fait **deux commits**
-(le brouillon, puis la version corrigée déplacée dans `valides/`), au plus tard le mardi à 17 h, avant l'envoi
-automatique sur les 3 canaux à 18 h.
+Le binôme relit le brouillon de Hermes, remplace « relu par : ____ » par son prénom, fait **deux commits**
+(la relecture, puis le passage dans `valides/`). La publication part automatiquement dès que le fichier arrive dans `valides/`.
 
 | Semaine du | Binôme |
 |------------|--------|
+| 13 déc. | Alyzée (premier brief) |
+| 14 déc. | Luc (relecture en direct pendant la soutenance) |
 | 21 déc. | Luc + Cédric |
 | 28 déc. | Bertrand + Alyzée |
 | 4 janv. | Calixta + Chloé |
-| 11 janv. | Luc + Cédric |
-| 18 janv. | Bertrand + Alyzée |
-| 25 janv. | Calixta + Chloé |
 
 ## 4. Points d'équipe
 
-- **Chaque dimanche à 20 h, 15 minutes** (appel ou WhatsApp) : ce qui a marché, ce qui bloque,
-  qui relit le brief du lendemain.
+- **Chaque dimanche à 20 h, 15 minutes** (appel ou WhatsApp) : ce qui a marché, ce qui bloque, qui relit le brief du lendemain.
 - Luc note un compte rendu de 3 lignes dans la section 5.
 
 ## 5. Suivi hebdomadaire (rempli par Luc)
 
 | Semaine | Collecte quotidienne OK ? | Registre à jour ? | Brief publié ? | Commits de chacun ? | Blocages et décisions |
 |---------|---------------------------|-------------------|----------------|---------------------|-----------------------|
-| 7-13 déc. | workflow prêt sur le Mac de Bertrand (filtre et dédoublonnage testés), pas encore planifié | créé, contrôles et indicateurs ; écriture depuis n8n testée | – (publication Notion testée) | Luc, Chloé, Bertrand, Calixta, Alyzée ; Cédric absent | Sujet IA frugale validé le 12 déc. ; nouveau dépôt. Reddit retiré de n8n (404) ; modèles GGUF normalisés ; filtre des articles plus strict ; skills Hermes alignés sur le registre et Notion. Luc reprend la partie de Cédric. Reste : Hermes, export du lundi, collecte sur le PC d'Alyzée |
-| 14-20 déc. | | | – | | |
+| 7-13 déc. | Oui, sur le PC d'Alyzée, chaque jour à 8 h | Oui : 10 éléments qualifiés, 3 retenus, doublons supprimés | Oui : semaine du 13 déc., sur 5 canaux | Luc 22, Alyzée 15, Chloé 6, Bertrand 3, Calixta 3 ; Cédric absent | Soutenance avancée au lundi 14 déc. Hermes trop sévère : la décision de l'équipe prime désormais dans le brief. Bonus : appli, notifications, appel Asterisk. Appel Telegram impossible (bot sans appel, CallMeBot incompatible). |
+| 14-20 déc. | | | | | |
 | 21-27 déc. | | | | | |
-| 28 déc.-3 janv. | | | | | |
-| 4-10 janv. | | | | | |
