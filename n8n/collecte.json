@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T12:43:42.109Z",
+    "updatedAt": "2026-12-13T15:54:31.115Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -460,8 +460,8 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          1872,
-          -48
+          1936,
+          -176
         ],
         "id": "4bad64bb-cae8-4175-9557-db1c083db253",
         "name": "Alerte Telegram",
@@ -495,7 +495,7 @@
         "typeVersion": 2,
         "position": [
           1936,
-          176
+          32
         ],
         "id": "64994288-3498-4022-a656-c8047129f22e",
         "name": "Alerte Discord",
@@ -504,6 +504,33 @@
           "discordBotApi": {
             "id": "gh87BaBgAPIJHhqR",
             "name": "Discord - bot veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fromEmail": "miomirisaki@gmail.com",
+          "toEmail": "miomirisaki@gmail.com,ongolo98@gmail.com,lucantonym@gmail.com,helenamimboe5@gmail.com,hbdev40@gmail.com",
+          "subject": "=🚨 Urgent – {{ $json.titre }}",
+          "emailFormat": "text",
+          "text": "=Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          1936,
+          256
+        ],
+        "id": "8e17c292-b5d3-4c0b-a3ca-57060dbcd18c",
+        "name": "Alerte e-mail",
+        "webhookId": "6b19834c-01e1-41e0-8c9b-00b3cd05d7d6",
+        "credentials": {
+          "smtp": {
+            "id": "z8050tmEc4TnYQX6",
+            "name": "Gmail - alertes veille"
           }
         }
       }
@@ -700,8 +727,14 @@
               "node": "Alerte Discord",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Alerte e-mail",
+              "type": "main",
+              "index": 0
             }
-          ]
+          ],
+          []
         ]
       }
     },
@@ -724,9 +757,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "cf63bd87-6c9c-43eb-9541-9fa602859fe1",
-    "activeVersionId": "cf63bd87-6c9c-43eb-9541-9fa602859fe1",
-    "versionCounter": 202,
+    "versionId": "103ea705-79f7-4168-8720-48c9ab48d353",
+    "activeVersionId": "103ea705-79f7-4168-8720-48c9ab48d353",
+    "versionCounter": 222,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -751,7 +784,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version cf63bd87",
+      "name": "Version 103ea705",
       "description": ""
     }
   }

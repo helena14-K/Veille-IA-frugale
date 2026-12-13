@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T13:02:36.090Z",
+    "updatedAt": "2026-12-13T16:01:01.340Z",
     "createdAt": "2026-12-12T13:53:06.204Z",
     "id": "yaaEsYSa5UM6y8Ia",
     "name": "Publication des briefs dans Notion",
@@ -135,7 +135,7 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          1120,
+          1136,
           0
         ],
         "id": "6b2475ad-20c4-4097-bd01-1fafbe9581dc",
@@ -170,7 +170,7 @@
         "typeVersion": 2,
         "position": [
           1136,
-          176
+          192
         ],
         "id": "0de87bcd-26ff-4b32-a570-4308ac7ab370",
         "name": "Brief publié Discord",
@@ -179,6 +179,33 @@
           "discordBotApi": {
             "id": "gh87BaBgAPIJHhqR",
             "name": "Discord - bot veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fromEmail": "miomirisaki@gmail.com",
+          "toEmail": "miomirisaki@gmail.com,ongolo98@gmail.com,lucantonym@gmail.com,helenamimboe5@gmail.com,hbdev40@gmail.com",
+          "subject": "=📰 Nouveau brief publié – Veille IA frugale",
+          "emailFormat": "text",
+          "text": "=Nouveau brief publié – Veille IA frugale\n{{ $json.name }}\nLire dans Notion : {{ $json.url }}",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          1136,
+          -208
+        ],
+        "id": "f550e811-8a3d-4847-8525-90437212204d",
+        "name": "Brief publié e-mail",
+        "webhookId": "02bfac77-4145-4b19-acd9-8372a1cc066b",
+        "credentials": {
+          "smtp": {
+            "id": "z8050tmEc4TnYQX6",
+            "name": "Gmail - alertes veille"
           }
         }
       }
@@ -240,6 +267,11 @@
               "node": "Brief publié Discord",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Brief publié e-mail",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -255,9 +287,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "f4eee28e-99c7-4532-a845-a25dae53532b",
-    "activeVersionId": "f4eee28e-99c7-4532-a845-a25dae53532b",
-    "versionCounter": 49,
+    "versionId": "e4d0c5ee-7e59-4f06-bed8-e77ce2abfdd6",
+    "activeVersionId": "e4d0c5ee-7e59-4f06-bed8-e77ce2abfdd6",
+    "versionCounter": 59,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -282,7 +314,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version f4eee28e",
+      "name": "Version e4d0c5ee",
       "description": ""
     }
   }
