@@ -14,6 +14,10 @@ Une fiche par outil, modèle ou format suivi. Les fiches sont créées et mises 
 
 ## Modèles suivis
 Les fiches des petits modèles repérés par la veille s'ajoutent ici.
+- [[Dspark Spark2.5]]
+
+## Articles
+- [[Small Language Models sur Lenovo ThinkStation PGX]]
 
 ## Comment lire une fiche
 - `taille_mo` et `ram_min_go` : ce qu'il faut télécharger et la mémoire nécessaire.
