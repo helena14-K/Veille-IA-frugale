@@ -1,0 +1,67 @@
+{
+  "name": "Export hebdomadaire du registre",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [ { "field": "cronExpression", "expression": "0 8 * * 1" } ] } },
+      "name": "Chaque lundi 8 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "name": "Lancement manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "read",
+        "documentId": { "__rl": true, "value": "10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "registre", "mode": "name" },
+        "options": {}
+      },
+      "name": "Lire le registre",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [260, 100],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Export hebdomadaire : garde les éléments « retenu » des 7 derniers jours\nconst debut = $now.minus({ days: 7 }).startOf('day');\nconst fin = $now.endOf('day');\n\nfunction lireDate(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const texte = String(valeur).trim();\n  let d = DateTime.fromISO(texte);\n  if (!d.isValid) d = DateTime.fromFormat(texte, 'd/M/yyyy');\n  return d.isValid ? d : null;\n}\n\nfunction nombre(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const n = Number(String(valeur).replace(',', '.'));\n  return isNaN(n) ? null : n;\n}\n\nconst elements = [];\nfor (const item of $input.all()) {\n  const l = item.json;\n  if (String(l.decision || '').trim().toLowerCase() !== 'retenu') continue;\n  const d = lireDate(l.date);\n  if (!d || d < debut || d > fin) continue;\n  elements.push({\n    date: d.toFormat('yyyy-MM-dd'),\n    source: l.source || '',\n    titre: l.titre || '',\n    lien: l.lien || '',\n    categorie_ia: l.categorie_ia || '',\n    raison_ia: l.raison_ia || '',\n    score: nombre(l.score),\n    commentaire: l.commentaire || '',\n    taille_mo: nombre(l.taille)\n  });\n}\n\nelements.sort((a, b) => (b.score || 0) - (a.score || 0));\n\nreturn [{\n  json: {\n    semaine: $now.toFormat('yyyy-MM-dd'),\n    periode: { du: debut.toFormat('yyyy-MM-dd'), au: $now.toFormat('yyyy-MM-dd') },\n    genere_le: $now.toISO(),\n    nb_elements: elements.length,\n    elements\n  }\n}];"
+      },
+      "name": "Garder les retenus de la semaine",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 100]
+    },
+    {
+      "parameters": { "operation": "toJson", "mode": "each", "options": { "format": true } },
+      "name": "Convertir en JSON",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [780, 100]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/home/node/veille/veille/semaine-{{ $now.toFormat('yyyy-MM-dd') }}.json",
+        "options": {}
+      },
+      "name": "Écrire le fichier de la semaine",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1040, 100]
+    }
+  ],
+  "connections": {
+    "Chaque lundi 8 h": { "main": [ [ { "node": "Lire le registre", "type": "main", "index": 0 } ] ] },
+    "Lancement manuel": { "main": [ [ { "node": "Lire le registre", "type": "main", "index": 0 } ] ] },
+    "Lire le registre": { "main": [ [ { "node": "Garder les retenus de la semaine", "type": "main", "index": 0 } ] ] },
+    "Garder les retenus de la semaine": { "main": [ [ { "node": "Convertir en JSON", "type": "main", "index": 0 } ] ] },
+    "Convertir en JSON": { "main": [ [ { "node": "Écrire le fichier de la semaine", "type": "main", "index": 0 } ] ] }
+  }
+}
