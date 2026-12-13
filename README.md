@@ -232,3 +232,53 @@ copy /Y "hermes\skills\classement\SKILL.md" "%LOCALAPPDATA%\hermes\skills\veille
 - Droits limités : seuls les outils de fichiers, de compétences, de mémoire, de liste de tâches, de recherche dans les sessions et de questions sont activés. Recherche web, navigateur, terminal, exécution de code, contrôle de l'ordinateur, délégation, création de tâches planifiées et génération d'images sont désactivés (`hermes tools`).
 - Tâche planifiée « Brief IA frugale - redaction du lundi » : `0 9 * * 1`, dossier de travail = racine du dépôt. Elle n'écrit rien si l'export de la semaine est absent ou vide.
 - Passerelle installée avec `hermes gateway install` : la tâche Windows `Hermes_Gateway` la relance à chaque ouverture de session.
+
+## 9. Bonus : l'appli mobile (PWA) et les notifications push
+
+L'appli **Veille IA frugale** affiche les alertes urgentes et les briefs publiés, et fait sonner le téléphone à
+chaque nouveauté. C'est une application web installable (PWA) : pas de magasin d'applications à passer.
+
+- Adresse : https://alyzee-chan.github.io/veille-ia-frugale-app/
+- Code : dépôt public `alyzee-chan/veille-ia-frugale-app` (hébergé par GitHub Pages)
+- Onglets : Accueil, Alertes, Briefs, Chaîne (le fonctionnement en 8 étapes), Équipe
+
+### Comment elle est alimentée
+
+```
+Collecte n8n ── « Est urgent ? » (true) ──┬── Telegram, Discord, e-mail (avec le lien de l'appli)
+                                          ├── Push appli alerte (OneSignal) ──► le téléphone sonne
+                                          └── Lire data.json ► Ajouter les alertes ► Écrire data.json (GitHub)
+
+Publication n8n ── Créer la page Notion ──┬── Telegram, Discord, e-mail (avec le lien de l'appli)
+                                          ├── Push appli brief (OneSignal) ──► le téléphone sonne
+                                          └── Lire data.json ► Ajouter le brief ► Écrire data.json (GitHub)
+```
+
+- `data.json` (dans le dépôt de l'appli) contient les 50 dernières alertes et les 30 derniers briefs.
+  n8n le met à jour par l'API GitHub : un commit « … ajoute(s) par n8n » par mise à jour.
+- L'appli lit `data.json` directement sur GitHub, donc une nouveauté apparaît en quelques secondes, sans attendre
+  le redéploiement de GitHub Pages. Si GitHub ne répond pas, elle lit la copie du site, puis sa copie hors ligne.
+- Les notifications passent par **OneSignal** (offre gratuite), vers le segment `Total Users`.
+
+### Installer l'appli sur son téléphone
+
+1. Android : ouvrir l'adresse dans Chrome, menu ⋮ → « Installer l'application ».
+   iPhone : Safari → Partager → « Sur l'écran d'accueil », puis ouvrir l'appli depuis l'icône.
+2. Onglet Alertes : toucher la cloche, puis « Autoriser ». La cloche s'allume quand l'abonnement est actif.
+
+### Connexions utilisées (aucune clé dans les dépôts)
+
+| Credential n8n | Rôle | Remarque |
+|----------------|------|----------|
+| `GitHub - appli veille` (Header Auth, `Bearer …`) | Lire et écrire `data.json` | Token « fine-grained » limité au dépôt de l'appli, droit Contents uniquement, expire le 12 janvier 2027 |
+| `OneSignal - appli veille` (Header Auth, `Key …`) | Envoyer les notifications | Clé REST API OneSignal, gardée seulement dans n8n |
+
+L'**App ID** OneSignal est écrit dans `app.js` : ce n'est pas un secret, il est fait pour être public.
+Le dépôt de l'appli est public et ne contient que des informations déjà publiées (titres, liens, briefs validés).
+
+### Tester
+
+Déposer un faux brief dans `valides/`, attendre une minute : page Notion, messages sur les 3 canaux, sonnerie du
+téléphone, brief visible dans l'onglet Briefs. Ensuite, supprimer le fichier et la page Notion, puis remettre
+`data.json` à `{"mis_a_jour":"","alertes":[],"briefs":[]}` (en UTF-8 **sans BOM**, sinon n8n ne peut plus le lire).
+Toujours faire `git pull` avant de modifier le dépôt de l'appli : n8n y écrit tout seul.
