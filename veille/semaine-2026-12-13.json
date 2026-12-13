@@ -1,0 +1,44 @@
+{
+  "semaine": "2026-12-13",
+  "periode": {
+    "du": "2026-12-06",
+    "au": "2026-12-13"
+  },
+  "genere_le": "2026-12-13T20:42:47.563+01:00",
+  "nb_elements": 3,
+  "elements": [
+    {
+      "date": "2026-12-10",
+      "source": "GitHub Releases llama.cpp",
+      "titre": "b13178: model: add Dspark Spark2.5 support (#34316)",
+      "lien": "https://github.com/ggml-org/llama.cpp/releases/tag/b13178",
+      "categorie_ia": "hors sujet",
+      "raison_ia": "Ajout du support d'un modèle Dspark Spark2.5 dans llama.cpp, sans mention de petite taille ni d'usage sur processeur, et sans effet cassant pour l'utilisateur.",
+      "score": 6,
+      "commentaire": "Signal faible : llama.cpp prend désormais en charge le modèle Spark2.5 ; taille et mémoire nécessaire à vérifier.",
+      "taille_mo": null
+    },
+    {
+      "date": "2026-12-08",
+      "source": "GitHub Releases Ollama",
+      "titre": "v0.40.22-rc1: openai: keep assistant text in responses with tool calls (#20182)",
+      "lien": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1",
+      "categorie_ia": "à lire",
+      "raison_ia": "Version candidate d'Ollama qui corrige l'API /v1/responses, où le texte de l'assistant était perdu quand la réponse contenait des appels d'outils. Ce n'est pas un changement cassant.",
+      "score": 6,
+      "commentaire": "Signal faible : Ollama corrige son API compatible OpenAI, qui perdait le texte de la réponse lors des appels d'outils ; à confirmer dans la version finale.",
+      "taille_mo": null
+    },
+    {
+      "date": "2026-12-09",
+      "source": "Blog Hugging Face",
+      "titre": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+      "lien": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+      "categorie_ia": "hors sujet",
+      "raison_ia": "Hackathon sur une station Lenovo ThinkStation PGX (NVIDIA GB10), du matériel GPU haut de gamme sans rapport avec un PC modeste sans carte graphique.",
+      "score": 6,
+      "commentaire": "Retour d'expérience sur ce qu'on peut construire en 24 h avec de petits modèles de langage ; le matériel est puissant, mais les modèles sont transposables à un PC modeste.",
+      "taille_mo": null
+    }
+  ]
+}
