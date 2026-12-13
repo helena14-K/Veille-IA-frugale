@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T18:17:54.037Z",
+    "updatedAt": "2026-12-13T18:59:51.174Z",
     "createdAt": "2026-12-12T13:53:06.204Z",
     "id": "yaaEsYSa5UM6y8Ia",
     "name": "Publication des briefs dans Notion",
@@ -135,7 +135,7 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          1136,
+          1328,
           0
         ],
         "id": "6b2475ad-20c4-4097-bd01-1fafbe9581dc",
@@ -208,6 +208,127 @@
             "name": "Gmail - alertes veille"
           }
         }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.onesignal.com/notifications?c=push",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ app_id: '25a62ee9-3999-4bbb-96e1-62eaefe5c108', target_channel: 'push', included_segments: ['Total Users'], headings: { en: '📰 Nouveau brief publié', fr: '📰 Nouveau brief publié' }, contents: { en: $('Préparer la page Notion').item.json.titre, fr: $('Préparer la page Notion').item.json.titre }, url: 'https://alyzee-chan.github.io/veille-ia-frugale-app/#briefs', priority: 10 }) }}",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 1
+              }
+            }
+          }
+        },
+        "name": "Push appli brief",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1504,
+          -240
+        ],
+        "id": "62ff3cdd-e080-47dc-9138-4e532c9ed8dc",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "PXfzqSSCtUMHrCku",
+            "name": "OneSignal - appli veille"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "url": "https://api.github.com/repos/alyzee-chan/veille-ia-frugale-app/contents/data.json",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/vnd.github+json"
+              },
+              {
+                "name": "User-Agent",
+                "value": "veille-ia-frugale-n8n"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "name": "Lire data.json (briefs)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1552,
+          192
+        ],
+        "executeOnce": true,
+        "id": "1740a398-a707-49bc-b1e8-f682b8cb6997",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "qfYKF5mvxkj8RPQl",
+            "name": "GitHub - appli veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "// Ajoute le brief publie dans data.json (appli)\nconst fichier = $input.first().json;\nconst donnees = JSON.parse(Buffer.from(fichier.content, 'base64').toString('utf8'));\ndonnees.alertes = donnees.alertes || [];\ndonnees.briefs = donnees.briefs || [];\nconst pages = $('Créer la page dans Briefs').all();\nconst prepas = $('Préparer la page Notion').all();\npages.forEach((p, i) => {\n  const b = (prepas[i] || prepas[0]).json;\n  donnees.briefs.push({ titre: b.titre, semaine: b.semaine, nb_urgents: b.nbUrgents || 0, lien_notion: p.json.url || '', contenu: b.contenu || '' });\n});\ndonnees.briefs = donnees.briefs.slice(-30);\ndonnees.mis_a_jour = new Date().toISOString();\nreturn [{ json: {\n  message: 'brief publie ajoute par n8n',\n  content: Buffer.from(JSON.stringify(donnees, null, 2), 'utf8').toString('base64'),\n  sha: fichier.sha\n} }];"
+        },
+        "name": "Ajouter le brief",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1808,
+          96
+        ],
+        "id": "c66fdfd1-b3be-4227-bdfe-d335df4b4b42"
+      },
+      {
+        "parameters": {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/alyzee-chan/veille-ia-frugale-app/contents/data.json",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/vnd.github+json"
+              },
+              {
+                "name": "User-Agent",
+                "value": "veille-ia-frugale-n8n"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ message: $json.message, content: $json.content, sha: $json.sha }) }}",
+          "options": {}
+        },
+        "name": "Écrire data.json (briefs)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2048,
+          96
+        ],
+        "id": "01bbf296-64b0-4534-a08b-0994b03ef1c9",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "qfYKF5mvxkj8RPQl",
+            "name": "GitHub - appli veille"
+          }
+        }
       }
     ],
     "connections": {
@@ -272,6 +393,38 @@
               "node": "Brief publié e-mail",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Push appli brief",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire data.json (briefs)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lire data.json (briefs)": {
+        "main": [
+          [
+            {
+              "node": "Ajouter le brief",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ajouter le brief": {
+        "main": [
+          [
+            {
+              "node": "Écrire data.json (briefs)",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -287,9 +440,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "43562e3a-7c09-4ab7-8e3f-4d51888aff7c",
-    "activeVersionId": "43562e3a-7c09-4ab7-8e3f-4d51888aff7c",
-    "versionCounter": 62,
+    "versionId": "dbc1fddb-9d23-4dab-ab7b-4b120b27a2af",
+    "activeVersionId": "dbc1fddb-9d23-4dab-ab7b-4b120b27a2af",
+    "versionCounter": 76,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -314,7 +467,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version 43562e3a",
+      "name": "Version dbc1fddb",
       "description": ""
     }
   }

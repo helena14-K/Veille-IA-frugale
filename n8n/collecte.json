@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T18:16:46.804Z",
+    "updatedAt": "2026-12-13T18:59:27.533Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -494,8 +494,8 @@
         "type": "n8n-nodes-base.discord",
         "typeVersion": 2,
         "position": [
-          1936,
-          32
+          2000,
+          80
         ],
         "id": "64994288-3498-4022-a656-c8047129f22e",
         "name": "Alerte Discord",
@@ -531,6 +531,127 @@
           "smtp": {
             "id": "z8050tmEc4TnYQX6",
             "name": "Gmail - alertes veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.onesignal.com/notifications?c=push",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ app_id: '25a62ee9-3999-4bbb-96e1-62eaefe5c108', target_channel: 'push', included_segments: ['Total Users'], headings: { en: '🚨 Urgent – Veille IA frugale', fr: '🚨 Urgent – Veille IA frugale' }, contents: { en: $json.titre, fr: $json.titre }, url: 'https://alyzee-chan.github.io/veille-ia-frugale-app/#alertes', priority: 10 }) }}",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 1
+              }
+            }
+          }
+        },
+        "name": "Push appli alerte",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2400,
+          -320
+        ],
+        "id": "9e95149e-5730-4939-a546-04dcbc9f0afa",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "PXfzqSSCtUMHrCku",
+            "name": "OneSignal - appli veille"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "url": "https://api.github.com/repos/alyzee-chan/veille-ia-frugale-app/contents/data.json",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/vnd.github+json"
+              },
+              {
+                "name": "User-Agent",
+                "value": "veille-ia-frugale-n8n"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "name": "Lire data.json (alertes)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2400,
+          -96
+        ],
+        "executeOnce": true,
+        "id": "fcf47435-14e6-449c-a9e9-c4ef7e437dd4",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "qfYKF5mvxkj8RPQl",
+            "name": "GitHub - appli veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "// Ajoute les nouvelles alertes urgentes dans data.json (appli)\nconst fichier = $input.first().json;\nconst donnees = JSON.parse(Buffer.from(fichier.content, 'base64').toString('utf8'));\ndonnees.alertes = donnees.alertes || [];\ndonnees.briefs = donnees.briefs || [];\nconst deja = new Set(donnees.alertes.map(a => a.lien));\nfor (const it of $('Est urgent ?').all()) {\n  const e = it.json;\n  if (deja.has(e.lien)) continue;\n  deja.add(e.lien);\n  donnees.alertes.push({ titre: e.titre, raison: e.raison_ia || '', lien: e.lien, date: new Date().toISOString() });\n}\ndonnees.alertes = donnees.alertes.slice(-50);\ndonnees.mis_a_jour = new Date().toISOString();\nreturn [{ json: {\n  message: 'alerte(s) urgente(s) ajoutee(s) par n8n',\n  content: Buffer.from(JSON.stringify(donnees, null, 2), 'utf8').toString('base64'),\n  sha: fichier.sha\n} }];"
+        },
+        "name": "Ajouter les alertes",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2480,
+          176
+        ],
+        "id": "05543d55-940e-4aef-809f-bb049f503535"
+      },
+      {
+        "parameters": {
+          "method": "PUT",
+          "url": "https://api.github.com/repos/alyzee-chan/veille-ia-frugale-app/contents/data.json",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/vnd.github+json"
+              },
+              {
+                "name": "User-Agent",
+                "value": "veille-ia-frugale-n8n"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ message: $json.message, content: $json.content, sha: $json.sha }) }}",
+          "options": {}
+        },
+        "name": "Écrire data.json (alertes)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2752,
+          -96
+        ],
+        "id": "d583e2a6-6009-41a4-9b92-8ac60b288812",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "qfYKF5mvxkj8RPQl",
+            "name": "GitHub - appli veille"
           }
         }
       }
@@ -732,9 +853,41 @@
               "node": "Alerte e-mail",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Push appli alerte",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lire data.json (alertes)",
+              "type": "main",
+              "index": 0
             }
           ],
           []
+        ]
+      },
+      "Lire data.json (alertes)": {
+        "main": [
+          [
+            {
+              "node": "Ajouter les alertes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ajouter les alertes": {
+        "main": [
+          [
+            {
+              "node": "Écrire data.json (alertes)",
+              "type": "main",
+              "index": 0
+            }
+          ]
         ]
       }
     },
@@ -757,9 +910,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "2b308f11-b605-493f-8446-eae61d5bc226",
-    "activeVersionId": "2b308f11-b605-493f-8446-eae61d5bc226",
-    "versionCounter": 225,
+    "versionId": "ae04437b-5f3d-4770-93a3-00ac05f3a001",
+    "activeVersionId": "ae04437b-5f3d-4770-93a3-00ac05f3a001",
+    "versionCounter": 238,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -784,7 +937,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version 2b308f11",
+      "name": "Version ae04437b",
       "description": ""
     }
   }
