@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T18:59:27.533Z",
+    "updatedAt": "2026-12-13T23:02:53.093Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -521,8 +521,8 @@
         "type": "n8n-nodes-base.emailSend",
         "typeVersion": 2.1,
         "position": [
-          1936,
-          256
+          2032,
+          240
         ],
         "id": "8e17c292-b5d3-4c0b-a3ca-57060dbcd18c",
         "name": "Alerte e-mail",
@@ -654,6 +654,125 @@
             "name": "GitHub - appli veille"
           }
         }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://host.docker.internal:8088/ari/channels",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpBasicAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "endpoint",
+                "value": "PJSIP/6001"
+              },
+              {
+                "name": "extension",
+                "value": "s"
+              },
+              {
+                "name": "context",
+                "value": "alerte-veille"
+              },
+              {
+                "name": "priority",
+                "value": "1"
+              },
+              {
+                "name": "callerId",
+                "value": "Veille IA frugale <7000>"
+              },
+              {
+                "name": "timeout",
+                "value": "30"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          2000,
+          496
+        ],
+        "id": "7e60ac32-ed6a-4941-9d5f-cb59e2ea464a",
+        "name": "Appel téléphonique",
+        "executeOnce": true,
+        "credentials": {
+          "httpBasicAuth": {
+            "id": "thvb9ZvqDw6a1ol8",
+            "name": "Asterisk ARI"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Élément de démonstration pour la soutenance : clairement marqué [DÉMO]\nreturn [{ json: {\n  date: new Date().toISOString().slice(0, 10),\n  source: 'Démonstration',\n  titre: '[DÉMO] llama.cpp : nouveau format de quantification 3 bits pour CPU',\n  lien: 'https://github.com/ggml-org/llama.cpp/releases',\n  categorie_ia: 'urgent',\n  raison_ia: 'Exemple de démonstration : une nouveauté qui réduit la mémoire nécessaire sur un PC sans carte graphique.'\n} }];"
+        },
+        "name": "Élément de démonstration",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1536,
+          448
+        ],
+        "id": "dfcdc331-6856-4f44-b6c1-8c44f486b902"
+      },
+      {
+        "parameters": {
+          "path": "CHEMIN-DE-DEMO-MASQUE",
+          "options": {}
+        },
+        "name": "Lien de démo : alerte urgente",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          1776,
+          544
+        ],
+        "webhookId": "CHEMIN-DE-DEMO-MASQUE",
+        "id": "c84178a3-b57c-4d35-a736-f62a8ed4f18a"
+      },
+      {
+        "parameters": {
+          "url": "https://api.callmebot.com/start.php",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "user",
+                "value": "@alyzee_aurore"
+              },
+              {
+                "name": "text",
+                "value": "Alerte urgente de la veille IA frugale. Consultez Telegram ou l'application"
+              },
+              {
+                "name": "lang",
+                "value": "fr-FR-Standard-A"
+              },
+              {
+                "name": "rpt",
+                "value": "2"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1936,
+          -368
+        ],
+        "id": "f2330e00-5858-4d05-a853-13834acc6087",
+        "name": "Appel Telegram",
+        "executeOnce": true,
+        "onError": "continueRegularOutput"
       }
     ],
     "connections": {
@@ -863,6 +982,16 @@
               "node": "Lire data.json (alertes)",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Appel téléphonique",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Appel Telegram",
+              "type": "main",
+              "index": 0
             }
           ],
           []
@@ -889,6 +1018,28 @@
             }
           ]
         ]
+      },
+      "Lien de démo : alerte urgente": {
+        "main": [
+          [
+            {
+              "node": "Élément de démonstration",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Élément de démonstration": {
+        "main": [
+          [
+            {
+              "node": "Est urgent ?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "settings": {
@@ -910,10 +1061,10 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "ae04437b-5f3d-4770-93a3-00ac05f3a001",
-    "activeVersionId": "ae04437b-5f3d-4770-93a3-00ac05f3a001",
-    "versionCounter": 238,
-    "triggerCount": 1,
+    "versionId": "86fa3ee3-6819-456b-a855-3da9e1c429c9",
+    "activeVersionId": "86fa3ee3-6819-456b-a855-3da9e1c429c9",
+    "versionCounter": 302,
+    "triggerCount": 2,
     "sourceWorkflowId": null,
     "tags": [],
     "shared": [
@@ -937,7 +1088,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version ae04437b",
+      "name": "Version 86fa3ee3",
       "description": ""
     }
   }
