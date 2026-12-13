@@ -1,67 +1,226 @@
-{
-  "name": "Export hebdomadaire du registre",
-  "nodes": [
-    {
-      "parameters": { "rule": { "interval": [ { "field": "cronExpression", "expression": "0 8 * * 1" } ] } },
-      "name": "Chaque lundi 8 h",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [0, 0]
-    },
-    {
-      "parameters": {},
-      "name": "Lancement manuel",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [0, 200]
-    },
-    {
-      "parameters": {
-        "authentication": "serviceAccount",
-        "operation": "read",
-        "documentId": { "__rl": true, "value": "10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc", "mode": "id" },
-        "sheetName": { "__rl": true, "value": "registre", "mode": "name" },
-        "options": {}
+[
+  {
+    "updatedAt": "2026-12-13T06:39:40.467Z",
+    "createdAt": "2026-12-13T05:28:47.147Z",
+    "id": "TGrrFoljuh9jhCwI",
+    "name": "Export hebdomadaire du registre",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "0 8 * * 1"
+              }
+            ]
+          }
+        },
+        "name": "Chaque lundi 8 h",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "id": "dc0ad771-067f-4b0d-9da9-39ef3f8ef480"
       },
-      "name": "Lire le registre",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [260, 100],
-      "alwaysOutputData": true
-    },
-    {
-      "parameters": {
-        "jsCode": "// Export hebdomadaire : garde les éléments « retenu » des 7 derniers jours\nconst debut = $now.minus({ days: 7 }).startOf('day');\nconst fin = $now.endOf('day');\n\nfunction lireDate(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const texte = String(valeur).trim();\n  let d = DateTime.fromISO(texte);\n  if (!d.isValid) d = DateTime.fromFormat(texte, 'd/M/yyyy');\n  return d.isValid ? d : null;\n}\n\nfunction nombre(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const n = Number(String(valeur).replace(',', '.'));\n  return isNaN(n) ? null : n;\n}\n\nconst elements = [];\nfor (const item of $input.all()) {\n  const l = item.json;\n  if (String(l.decision || '').trim().toLowerCase() !== 'retenu') continue;\n  const d = lireDate(l.date);\n  if (!d || d < debut || d > fin) continue;\n  elements.push({\n    date: d.toFormat('yyyy-MM-dd'),\n    source: l.source || '',\n    titre: l.titre || '',\n    lien: l.lien || '',\n    categorie_ia: l.categorie_ia || '',\n    raison_ia: l.raison_ia || '',\n    score: nombre(l.score),\n    commentaire: l.commentaire || '',\n    taille_mo: nombre(l.taille)\n  });\n}\n\nelements.sort((a, b) => (b.score || 0) - (a.score || 0));\n\nreturn [{\n  json: {\n    semaine: $now.toFormat('yyyy-MM-dd'),\n    periode: { du: debut.toFormat('yyyy-MM-dd'), au: $now.toFormat('yyyy-MM-dd') },\n    genere_le: $now.toISO(),\n    nb_elements: elements.length,\n    elements\n  }\n}];"
+      {
+        "parameters": {},
+        "name": "Lancement manuel",
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          208
+        ],
+        "id": "00762546-49b3-4cb7-a789-4473b61383fd"
       },
-      "name": "Garder les retenus de la semaine",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [520, 100]
-    },
-    {
-      "parameters": { "operation": "toJson", "mode": "each", "options": { "format": true } },
-      "name": "Convertir en JSON",
-      "type": "n8n-nodes-base.convertToFile",
-      "typeVersion": 1.1,
-      "position": [780, 100]
-    },
-    {
-      "parameters": {
-        "operation": "write",
-        "fileName": "=/home/node/veille/veille/semaine-{{ $now.toFormat('yyyy-MM-dd') }}.json",
-        "options": {}
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "documentId": {
+            "__rl": true,
+            "value": "10yw8rFj6A93lVOLG6sk6kEX0CquP3v8MZ0EJEidvwlc",
+            "mode": "id"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "registre",
+            "mode": "name"
+          },
+          "options": {}
+        },
+        "name": "Lire le registre",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.5,
+        "position": [
+          256,
+          96
+        ],
+        "alwaysOutputData": true,
+        "id": "e7e13061-8072-4666-967b-ec33ee0200fa",
+        "credentials": {
+          "googleApi": {
+            "id": "oLpmUtStPeRBvtL4",
+            "name": "Google - registre veille"
+          }
+        }
       },
-      "name": "Écrire le fichier de la semaine",
-      "type": "n8n-nodes-base.readWriteFile",
-      "typeVersion": 1,
-      "position": [1040, 100]
+      {
+        "parameters": {
+          "jsCode": "// Export hebdomadaire : garde les éléments « retenu » des 7 derniers jours\nconst debut = $now.minus({ days: 7 }).startOf('day');\nconst fin = $now.endOf('day');\n\nfunction lireDate(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const texte = String(valeur).trim();\n  let d = DateTime.fromISO(texte);\n  if (!d.isValid) d = DateTime.fromFormat(texte, 'd/M/yyyy');\n  return d.isValid ? d : null;\n}\n\nfunction nombre(valeur) {\n  if (valeur === undefined || valeur === null || valeur === '') return null;\n  const n = Number(String(valeur).replace(',', '.'));\n  return isNaN(n) ? null : n;\n}\n\nconst elements = [];\nfor (const item of $input.all()) {\n  const l = item.json;\n  if (String(l.decision || '').trim().toLowerCase() !== 'retenu') continue;\n  const d = lireDate(l.date);\n  if (!d || d < debut || d > fin) continue;\n  elements.push({\n    date: d.toFormat('yyyy-MM-dd'),\n    source: l.source || '',\n    titre: l.titre || '',\n    lien: l.lien || '',\n    categorie_ia: l.categorie_ia || '',\n    raison_ia: l.raison_ia || '',\n    score: nombre(l.score),\n    commentaire: l.commentaire || '',\n    taille_mo: nombre(l.taille)\n  });\n}\n\nelements.sort((a, b) => (b.score || 0) - (a.score || 0));\n\nreturn [{\n  json: {\n    semaine: $now.toFormat('yyyy-MM-dd'),\n    periode: { du: debut.toFormat('yyyy-MM-dd'), au: $now.toFormat('yyyy-MM-dd') },\n    genere_le: $now.toISO(),\n    nb_elements: elements.length,\n    elements\n  }\n}];"
+        },
+        "name": "Garder les retenus de la semaine",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          528,
+          96
+        ],
+        "id": "14d65083-d5be-4cd3-9f16-c73f53382d9f"
+      },
+      {
+        "parameters": {
+          "operation": "toJson",
+          "mode": "each",
+          "options": {
+            "format": true
+          }
+        },
+        "name": "Convertir en JSON",
+        "type": "n8n-nodes-base.convertToFile",
+        "typeVersion": 1.1,
+        "position": [
+          784,
+          96
+        ],
+        "id": "eafcaf00-2fa9-4587-9725-3f1ec2d2028f"
+      },
+      {
+        "parameters": {
+          "operation": "write",
+          "fileName": "=/home/node/veille/veille/semaine-{{ $now.toFormat('yyyy-MM-dd') }}.json",
+          "options": {}
+        },
+        "name": "Écrire le fichier de la semaine",
+        "type": "n8n-nodes-base.readWriteFile",
+        "typeVersion": 1,
+        "position": [
+          1040,
+          96
+        ],
+        "id": "c556c926-6365-4cf5-a19b-1a6fe97985dd"
+      }
+    ],
+    "connections": {
+      "Chaque lundi 8 h": {
+        "main": [
+          [
+            {
+              "node": "Lire le registre",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lancement manuel": {
+        "main": [
+          [
+            {
+              "node": "Lire le registre",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lire le registre": {
+        "main": [
+          [
+            {
+              "node": "Garder les retenus de la semaine",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Garder les retenus de la semaine": {
+        "main": [
+          [
+            {
+              "node": "Convertir en JSON",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Convertir en JSON": {
+        "main": [
+          [
+            {
+              "node": "Écrire le fichier de la semaine",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": {
+      "node:Chaque lundi 8 h": {
+        "recurrenceRules": [
+          null
+        ],
+        "recurrenceRuleSignatures": [
+          null
+        ]
+      }
+    },
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "34d92bd2-8aa6-4b8a-820f-ff6a3e6e8736",
+    "activeVersionId": "34d92bd2-8aa6-4b8a-820f-ff6a3e6e8736",
+    "versionCounter": 2,
+    "triggerCount": 1,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-13T05:28:47.152Z",
+        "createdAt": "2026-12-13T05:28:47.152Z",
+        "role": "workflow:owner",
+        "workflowId": "TGrrFoljuh9jhCwI",
+        "projectId": "OHwbWMgcELKsslUA",
+        "project": {
+          "updatedAt": "2026-12-06T13:23:19.026Z",
+          "createdAt": "2026-12-06T07:01:33.177Z",
+          "id": "OHwbWMgcELKsslUA",
+          "name": "BAYIHA GWETH Alyzée Aurore <bayihagwethalyzeeaurore@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "1af94723-a627-49aa-ace2-a1dc1f453ada"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": "Version 34d92bd2",
+      "description": ""
     }
-  ],
-  "connections": {
-    "Chaque lundi 8 h": { "main": [ [ { "node": "Lire le registre", "type": "main", "index": 0 } ] ] },
-    "Lancement manuel": { "main": [ [ { "node": "Lire le registre", "type": "main", "index": 0 } ] ] },
-    "Lire le registre": { "main": [ [ { "node": "Garder les retenus de la semaine", "type": "main", "index": 0 } ] ] },
-    "Garder les retenus de la semaine": { "main": [ [ { "node": "Convertir en JSON", "type": "main", "index": 0 } ] ] },
-    "Convertir en JSON": { "main": [ [ { "node": "Écrire le fichier de la semaine", "type": "main", "index": 0 } ] ] }
   }
-}
+]
