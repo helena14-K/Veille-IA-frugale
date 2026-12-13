@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-13T06:34:21.646Z",
+    "updatedAt": "2026-12-13T12:43:42.109Z",
     "createdAt": "2026-12-12T12:31:59.171Z",
     "id": "BJNJN5mZJ0Y1UXeA",
     "name": "Collecte veille IA frugale",
@@ -414,6 +414,98 @@
             "name": "Google - registre veille"
           }
         }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "42a085a1-cc4e-4b29-9427-930fe3531117",
+                "leftValue": "={{ $json.categorie_ia }}",
+                "rightValue": "urgent",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals",
+                  "name": "filter.operator.equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1648,
+          48
+        ],
+        "id": "1c1bdb60-b790-45c0-981c-8b6ad0521c17",
+        "name": "Est urgent ?"
+      },
+      {
+        "parameters": {
+          "chatId": "-1005833494783",
+          "text": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "additionalFields": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          1872,
+          -48
+        ],
+        "id": "4bad64bb-cae8-4175-9557-db1c083db253",
+        "name": "Alerte Telegram",
+        "webhookId": "8ee69177-149f-42b2-9ea5-79f09e2721a7",
+        "credentials": {
+          "telegramApi": {
+            "id": "s8M6Nvh9bzI7D1wI",
+            "name": "Telegram - bot veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "message",
+          "guildId": {
+            "__rl": true,
+            "value": "1581597073697013792",
+            "mode": "list",
+            "cachedResultName": "Veille IA frugale",
+            "cachedResultUrl": "https://discord.com/channels/1581597073697013792"
+          },
+          "channelId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "1581597074166644803"
+          },
+          "content": "=🚨 Urgent – Veille IA frugale\n{{ $json.titre }}\nPourquoi : {{ $json.raison_ia }}\n{{ $json.lien }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.discord",
+        "typeVersion": 2,
+        "position": [
+          1936,
+          176
+        ],
+        "id": "64994288-3498-4022-a656-c8047129f22e",
+        "name": "Alerte Discord",
+        "webhookId": "74be97e5-db46-4552-9e7b-2ce52b14a71d",
+        "credentials": {
+          "discordBotApi": {
+            "id": "gh87BaBgAPIJHhqR",
+            "name": "Discord - bot veille"
+          }
+        }
       }
     ],
     "connections": {
@@ -587,6 +679,27 @@
               "node": "Ajouter au registre",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "Est urgent ?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Est urgent ?": {
+        "main": [
+          [
+            {
+              "node": "Alerte Telegram",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Alerte Discord",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -611,9 +724,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "2129ca1b-5b35-412b-b143-2f2a08cb9a20",
-    "activeVersionId": "2129ca1b-5b35-412b-b143-2f2a08cb9a20",
-    "versionCounter": 174,
+    "versionId": "cf63bd87-6c9c-43eb-9541-9fa602859fe1",
+    "activeVersionId": "cf63bd87-6c9c-43eb-9541-9fa602859fe1",
+    "versionCounter": 202,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -638,7 +751,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version 2129ca1b",
+      "name": "Version cf63bd87",
       "description": ""
     }
   }

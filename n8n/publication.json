@@ -1,11 +1,11 @@
 [
   {
-    "updatedAt": "2026-12-12T14:46:00.896Z",
+    "updatedAt": "2026-12-13T13:02:36.090Z",
     "createdAt": "2026-12-12T13:53:06.204Z",
     "id": "yaaEsYSa5UM6y8Ia",
     "name": "Publication des briefs dans Notion",
     "description": null,
-    "active": false,
+    "active": true,
     "isArchived": false,
     "nodes": [
       {
@@ -123,6 +123,64 @@
             "name": "Notion Veille IA frugale"
           }
         }
+      },
+      {
+        "parameters": {
+          "chatId": "-1005833494783",
+          "text": "=📰 Nouveau brief publié – Veille IA frugale\n{{ $json.name }}\nLire dans Notion : {{ $json.url }}",
+          "additionalFields": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          1120,
+          0
+        ],
+        "id": "6b2475ad-20c4-4097-bd01-1fafbe9581dc",
+        "name": "Brief publié Telegram",
+        "webhookId": "1089e69a-8ccf-4908-bbc7-b2f6e818272f",
+        "credentials": {
+          "telegramApi": {
+            "id": "s8M6Nvh9bzI7D1wI",
+            "name": "Telegram - bot veille"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "message",
+          "guildId": {
+            "__rl": true,
+            "value": "1581597073697013792",
+            "mode": "list",
+            "cachedResultName": "Veille IA frugale",
+            "cachedResultUrl": "https://discord.com/channels/1581597073697013792"
+          },
+          "channelId": {
+            "__rl": true,
+            "value": "1581597074166644803",
+            "mode": "id"
+          },
+          "content": "=📰 Nouveau brief publié – Veille IA frugale\n{{ $json.name }}\nLire dans Notion : {{ $json.url }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.discord",
+        "typeVersion": 2,
+        "position": [
+          1136,
+          176
+        ],
+        "id": "0de87bcd-26ff-4b32-a570-4308ac7ab370",
+        "name": "Brief publié Discord",
+        "webhookId": "7f34f188-f33b-4399-95f9-cdb64eed2f45",
+        "credentials": {
+          "discordBotApi": {
+            "id": "gh87BaBgAPIJHhqR",
+            "name": "Discord - bot veille"
+          }
+        }
       }
     ],
     "connections": {
@@ -169,6 +227,22 @@
             }
           ]
         ]
+      },
+      "Créer la page dans Briefs": {
+        "main": [
+          [
+            {
+              "node": "Brief publié Telegram",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Brief publié Discord",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "settings": {
@@ -181,10 +255,10 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "37443729-5c09-4e06-b72f-971096ddd76b",
-    "activeVersionId": null,
-    "versionCounter": 36,
-    "triggerCount": 0,
+    "versionId": "f4eee28e-99c7-4532-a845-a25dae53532b",
+    "activeVersionId": "f4eee28e-99c7-4532-a845-a25dae53532b",
+    "versionCounter": 49,
+    "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
     "shared": [
@@ -208,8 +282,8 @@
       }
     ],
     "versionMetadata": {
-      "name": null,
-      "description": null
+      "name": "Version f4eee28e",
+      "description": ""
     }
   }
 ]
