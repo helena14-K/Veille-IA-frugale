@@ -214,7 +214,7 @@ Aucun secret n'est dans ce dépôt. Chaque jeton est rangé dans les credentials
 | Modèle de langage | Clé API Anthropic dédiée au projet, modèle Claude Sonnet 5.5 (effort medium), utilisé uniquement par Hermes. Seuls des contenus publics lui sont envoyés | Coffre d'identifiants de Hermes (`hermes auth add anthropic --type api-key`) |
 | n8n vers Hermes | Serveur API de Hermes, port 8642, accessible seulement depuis le PC hôte ; n8n l'appelle sur `http://host.docker.internal:8642/v1/chat/completions` | Clé du serveur API dans le `.env` de Hermes et credential n8n « Hermes API locale » (Header Auth) |
 | Telegram | Bot créé avec @BotFather, groupe de l'équipe, bot administrateur du groupe ; identifiant du groupe : `-1005833494783` | Credential n8n « Telegram - bot veille » |
-| Discord | Bot (à la demande de l'enseignant) sur le serveur « Veille IA frugale », salon `#veille-ia-frugale`, droits : envoyer des messages, joindre des fichiers, intégrer des liens, lire l'historique | Credential n8n du bot Discord |
+| Discord | Bot (à la demande de l'enseignant) sur le serveur « Veille IA frugale », salon `#veille-ia-frugale` (identifiant `1581597074166644803`), droits : envoyer des messages, joindre des fichiers, intégrer des liens, lire l'historique | Credential n8n du bot Discord |
 
 Les jetons ne passent que par message privé vers la personne qui configure la machine hôte, puis le message est supprimé. Ils seront régénérés après la soutenance.
 
