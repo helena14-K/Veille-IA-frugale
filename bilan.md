@@ -8,7 +8,7 @@ Source : registre Google Sheets et historique des exécutions n8n, relevés le 1
 
 | Indicateur | Valeur |
 |------------|--------|
-| Éléments collectés par n8n | 19 (10 lors de la première collecte, 9 de plus le 13 décembre au soir) |
+| Éléments collectés par n8n | 10 (une seconde collecte le 13 décembre au soir a ré-ajouté 9 doublons, supprimés du registre) |
 | Éléments qualifiés par l'équipe | 10 |
 | Éléments retenus | 3 sur 10 (30 %) : Spark2.5 dans llama.cpp, Ollama v0.40.22-rc1, article du blog Hugging Face sur les petits modèles de langage |
 | Taux d'accord entre la catégorie de l'IA et la décision de l'équipe | 80 % (8 sur 10) |
@@ -57,6 +57,7 @@ Détail de l'accord :
 
 - Utiliser un petit modèle local (Ollama) pour le classement : cohérent avec notre sujet, sans coût ni quota.
 - Ne plus dépendre d'un seul PC hôte (un petit serveur, ou un hébergement).
+- Ne jamais vider l'historique anti-doublons de n8n en production : lors des tests, cela a fait ré-ajouter 9 éléments déjà présents au registre.
 - Commencer la collecte plus tôt : elle n'a démarré que le 13 décembre, après deux changements de sujet.
 - Donner à Hermes la page des modèles (taille, mémoire nécessaire) pour réduire les « à vérifier ».
 - Ajouter WhatsApp par l'API officielle de Meta (Cloud API), qui demande un numéro dédié et des modèles de messages approuvés.
